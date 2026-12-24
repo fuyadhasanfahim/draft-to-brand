@@ -12,7 +12,6 @@ export const caseStudyKeys = {
     all: ['case-studies'] as const,
     list: (status?: CaseStudyStatus | 'all') =>
         ['case-studies', 'list', status ?? 'all'] as const,
-    detail: (id: string) => ['case-studies', 'detail', id] as const,
 };
 
 async function parse<T>(res: Response): Promise<T> {
@@ -34,13 +33,6 @@ export async function fetchCaseStudies(
         await fetch(`/api/case-studies${query}`, { cache: 'no-store' }),
     );
     return data.caseStudies;
-}
-
-export async function fetchCaseStudy(id: string): Promise<CaseStudyDTO> {
-    const data = await parse<{ caseStudy: CaseStudyDTO }>(
-        await fetch(`/api/case-studies/${id}`, { cache: 'no-store' }),
-    );
-    return data.caseStudy;
 }
 
 export async function createCaseStudy(input: CreateCaseStudyInput): Promise<CaseStudyDTO> {

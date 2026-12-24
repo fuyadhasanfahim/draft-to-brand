@@ -6,6 +6,7 @@ import {
     Red_Hat_Display,
 } from 'next/font/google';
 import './globals.css';
+import { services } from '@/lib/data';
 import { siteConfig } from '@/lib/site';
 
 const display = Inter({
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     },
     description: siteConfig.description,
     metadataBase: new URL(siteConfig.url),
-    alternates: { canonical: '/' },
+    alternates: { canonical: '/', types: { 'text/markdown': '/llms.txt' } },
     openGraph: {
         title: `${siteConfig.name} | ${siteConfig.tagline}`,
         description: siteConfig.description,
@@ -75,6 +76,13 @@ const organizationJsonLd = {
     logo: siteConfig.ogImage,
     description: siteConfig.description,
     email: siteConfig.email,
+    telephone: siteConfig.whatsapp,
+    address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Gaibandha',
+        addressCountry: 'BD',
+    },
+    knowsAbout: services.map((s) => s.title),
     sameAs: [
         siteConfig.socials.instagram,
         siteConfig.socials.linkedin,

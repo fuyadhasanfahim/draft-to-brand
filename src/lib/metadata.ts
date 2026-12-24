@@ -13,7 +13,10 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: { "text/markdown": `${path}.md` },
+    },
     openGraph: {
       title,
       description,

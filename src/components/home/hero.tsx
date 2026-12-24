@@ -2,13 +2,7 @@ import Link from "next/link";
 import { Container } from "../shared/container";
 import { GlowLine } from "../shared/glow-line";
 import { Headline } from "../shared/headline";
-
-const stats = [
-  { value: "$5M", label: "Revenue moved for clients" },
-  { value: "4.6×", label: "Average return on ad spend" },
-  { value: "98%", label: "Clients who stay with us" },
-  { value: "30+", label: "Brands launched" },
-];
+import { stats } from "@/lib/data";
 
 export function Hero() {
   return (
@@ -50,7 +44,7 @@ export function Hero() {
           viewBox="0 0 1440 492"
           path="M-40 480 C 240 482 480 452 650 362 C 772 297 905 250 966 320 C 1022 388 966 480 884 470 C 806 460 818 352 904 292 C 1014 214 1194 196 1366 64"
           head="M1262 72 L1366 64 L1330 162"
-          width={15}
+          width={21}
           pencilUntil={800}
           delay={0.5}
           className="block h-auto w-full"

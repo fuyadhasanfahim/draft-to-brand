@@ -1,148 +1,152 @@
 # Draft To Brand
 
-Marketing site for **Draft To Brand** — a full-service digital marketing and brand management agency.
+The website of **Draft To Brand**, a digital marketing and brand management agency from Bangladesh.
 
-- **Live site:** [https://drafttobrand.com](https://drafttobrand.com)
-- **Framework:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
-- **Styling:** Tailwind CSS v4
-- **Hosting:** Vercel
+- **Live site:** [drafttobrand.com](https://drafttobrand.com)
+- **Built with:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **Hosted on:** Vercel
 
-> ⚠️ This project runs on a very recent/canary Next.js release. Behavior and file conventions may differ from older Next.js docs you're used to — check `node_modules/next/dist/docs/` before assuming an API works the way it used to.
+People get the normal website. AI assistants such as ChatGPT, Claude and Perplexity get the same content as clean Markdown, from the same addresses. See [Two versions of every page](#two-versions-of-every-page).
 
----
+> This Next.js version differs from older ones. Read the matching guide in `node_modules/next/dist/docs/` before changing how something works.
 
-## Table of contents
+## Contents
 
-- [Tech stack](#tech-stack)
-- [Project structure](#project-structure)
-- [Getting started](#getting-started)
+- [Quick start](#quick-start)
 - [Environment variables](#environment-variables)
-- [Available scripts](#available-scripts)
-- [Features](#features)
-- [SEO, performance & accessibility](#seo-performance--accessibility)
+- [Setting up Turnstile](#setting-up-turnstile)
+- [Two versions of every page](#two-versions-of-every-page)
+- [Contact form](#contact-form)
+- [Case studies and the dashboard](#case-studies-and-the-dashboard)
+- [Free tools](#free-tools)
+- [Project structure](#project-structure)
+- [How to change common things](#how-to-change-common-things)
+- [Commands and checks](#commands-and-checks)
 - [Security](#security)
+- [Performance and accessibility](#performance-and-accessibility)
 - [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
 
----
+## Quick start
 
-## Tech stack
-
-| Layer | Choice |
-|---|---|
-| Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack, React Server Components) |
-| UI library | [React 19](https://react.dev) with the React Compiler enabled (`reactCompiler: true` in `next.config.ts`) |
-| Language | TypeScript |
-| Styling | [Tailwind CSS v4](https://tailwindcss.com) (CSS-first `@theme` config in `src/app/globals.css`) |
-| Animation | [Framer Motion](https://www.framer.com/motion/) |
-| Icons | [Tabler Icons](https://tabler.io/icons) (`@tabler/icons-react`) |
-| Forms / validation | [Zod](https://zod.dev) |
-| Email | [Nodemailer](https://nodemailer.com) over SMTP |
-| Fonts | `next/font/google` — Inter (Latin), Red Hat Display (headings), Caveat Brush (handwriting), Hind Siliguri (Bangla script fallback) |
-| Images | `next/image`, with Cloudinary as an allowed remote image source |
-| Analytics | Google Analytics 4 (gtag.js) + Meta/Facebook Pixel, loaded via `next/script` (`afterInteractive`, non-blocking) |
-| Linting | ESLint 9 (`eslint-config-next`) |
-
-## Project structure
-
-```
-src/
-  app/
-    (home)/                 # Marketing site route group (shares navbar/footer layout)
-      page.tsx              # Home
-      about/                # /about
-      services/             # /services
-      work/                 # /work
-      case-studies/         # /case-studies and /case-studies/[slug]
-      pricing/              # /pricing
-      contact/              # /contact
-      tools/                 # /tools (listing) and /tools/[slug] (individual free tools)
-    (admin)/                # /login and the /admin case study dashboard
-    api/
-      case-studies/         # Create, read, update and delete case studies (admin only)
-      contact/route.ts      # POST handler: validates and emails contact form submissions
-    layout.tsx               # Root layout: fonts, metadata, JSON-LD, analytics
-    globals.css              # Tailwind v4 theme tokens (colors, fonts)
-    robots.ts / sitemap.ts   # Generated robots.txt / sitemap.xml
-    favicon.ico
-  components/
-    layout/                  # Navbar, Footer, MobileMenu
-    home/                    # Homepage sections (hero, testimonials, services preview, CTA…)
-    shared/                  # Reusable parts: PageHero, Headline, DotLine, Container, WhatsApp float…
-    tools/                   # Free tools, e.g. pricing-calculator.tsx
-    contact/                 # Contact form
-    pricing/                 # Pricing cards, FAQ
-  lib/
-    site.ts                  # siteConfig (name, url, socials, contact info) + nav links
-    data.ts                  # Services, built-in case studies, testimonials content
-    case-study-import.ts     # Reads an uploaded .md file into the case study form
-    tools.ts                 # Registry of /tools/[slug] pages
-    metadata.ts               # Shared `pageMetadata()` helper for per-page SEO metadata
-    contact-schema.ts         # Zod schema for the contact form
-    email/                    # mailer.ts (Nodemailer transport) + template.ts (HTML email layout)
-    utils.ts                  # `cn()` class-merging helper
-public/
-  logo.png                    # Self-hosted, size-optimized brand logo (used by Navbar/Footer)
-next.config.ts                # Image config, Content-Security-Policy & security headers
-```
-
-## Getting started
-
-**Requirements:** Node.js 20.9+ (LTS recommended), npm.
+You need Node.js 20.9 or newer, and npm.
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Copy the env template and fill in real values (see below)
 cp .env.example .env
-
-# 3. Run the dev server (Turbopack)
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
+The public pages work without any real values in `.env`. Fill in only what you need: SMTP to send contact emails, and MongoDB, Cloudinary and the admin values to use the dashboard.
+
 ## Environment variables
 
-Copy `.env.example` to `.env` and fill in real values. **Never commit `.env`** — it's git-ignored on purpose (only `.env.example` is tracked).
+Every variable is explained in [`.env.example`](.env.example). Copy it to `.env`, which git ignores.
 
-| Variable | Required | Used for |
+| Variable | Needed for | Without it |
 |---|---|---|
-| `SMTP_HOST` | Yes | SMTP server hostname for the contact form (e.g. `smtp.gmail.com`) |
-| `SMTP_PORT` | Yes | SMTP port (`587` for STARTTLS, `465` for implicit TLS) |
-| `SMTP_SECURE` | Yes | `"true"` for port 465 (implicit TLS), `"false"` for port 587 (STARTTLS) |
-| `SMTP_USER` | Yes | SMTP account username (mailbox that sends contact-form emails) |
-| `SMTP_PASS` | Yes | SMTP account password / app password. For Gmail, this must be a 16-character [App Password](https://myaccount.google.com/apppasswords), not your normal login password |
-| `SMTP_FROM` | No | Optional `"Name <email@domain>"` sender header for outgoing mail. Falls back to `SMTP_USER` if unset |
-| `NEXT_PUBLIC_GA_ID` | No | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). Omit to disable GA entirely |
-| `NEXT_PUBLIC_META_PIXEL_ID` | No | Meta (Facebook) Pixel ID. Omit to disable the pixel entirely |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Contact form emails | The form shows an error and nothing is sent |
+| `SMTP_FROM` | Sending from another address. The address only, without a name | Sends from `SMTP_USER` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Showing the human check on the contact form | No check is shown |
+| `TURNSTILE_SECRET_KEY` | Verifying that check on the server | The form accepts everyone and logs a warning |
+| `MONGODB_URI` | Case studies from the dashboard, brand audit results | Only the case studies in `src/lib/data.ts` show, audit results are not saved |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | Logging in to `/admin` | Login says it is not configured |
+| `ADMIN_NAME` | The name shown in the dashboard | Shows "Admin" |
+| `AUTH_SECRET` | Signing the login cookie, at least 32 characters | Nobody can log in |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Uploading images in the dashboard | Uploads fail |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 | Google Analytics is off |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel | The pixel is off |
 
-Notes:
-- Any variable prefixed `NEXT_PUBLIC_` is exposed to the browser bundle — never put secrets behind that prefix.
-- `VERCEL_OIDC_TOKEN` may also appear in `.env` if you've run `vercel env pull` or `vercel link` — that's auto-managed by the Vercel CLI, short-lived, and not something the app itself reads; you don't need to set it manually.
-- The contact form ([`src/app/api/contact/route.ts`](src/app/api/contact/route.ts)) sends two emails per submission via `sendMail()` ([`src/lib/email/mailer.ts`](src/lib/email/mailer.ts)): a notification to the studio inbox (`siteConfig.email` in [`src/lib/site.ts`](src/lib/site.ts)) and an auto-reply confirmation to the submitter. Both require working SMTP credentials to succeed.
+Good to know:
 
-## Available scripts
+- `NEXT_PUBLIC_` variables are visible in the browser and are fixed at build time. Never put a secret there, and redeploy after changing one.
+- `.env.local` wins over `.env` when both set the same name. `vercel env pull` writes to `.env.local`.
+- `VERCEL_OIDC_TOKEN` is written by the Vercel CLI. The app does not read it.
+
+## Setting up Turnstile
+
+Turnstile is Cloudflare's free replacement for CAPTCHA. Most visitors pass without clicking anything. The site does not have to be hosted on Cloudflare.
+
+1. Log in at [dash.cloudflare.com](https://dash.cloudflare.com) and open **Turnstile**.
+2. Add a widget. Pick the **Managed** mode and add the hostname `drafttobrand.com`.
+3. Copy the **site key** to `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the **secret key** to `TURNSTILE_SECRET_KEY` in Vercel.
+4. Redeploy, because the site key is fixed at build time.
+
+Set both keys together. With only the secret key, every message is refused. With only the site key, the check is shown but never verified.
+
+For local work, keep the test keys from `.env.example`. They work on `localhost`. Cloudflare has [other test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) that always fail, to try the error message.
+
+## Two versions of every page
+
+| Who opens the page | What they get |
+|---|---|
+| People in a browser | The website |
+| Googlebot, Bingbot, Applebot, link previews (Facebook, WhatsApp, LinkedIn) | The website |
+| AI browsers that click and fill in forms | The website |
+| GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User and the others in `aiReaders` | Markdown |
+| Anything that sends `Accept: text/markdown` | Markdown |
+
+### How it works
+
+1. `rewrites()` in [`next.config.ts`](next.config.ts) looks at the `User-Agent` and `Accept` headers of every page request.
+2. AI readers are sent to [`src/app/md/[[...path]]/route.ts`](src/app/md/[[...path]]/route.ts). The address does not change.
+3. [`src/lib/markdown.ts`](src/lib/markdown.ts) writes the page from the same data the website uses, so prices, services and results match. It is refreshed every 60 seconds.
+
+People never wait for this: there is no check screen and no extra JavaScript.
+
+Anyone can read the Markdown version by adding `.md` to an address, for example `/services.md` or `/case-studies/ultimate-tooth-station.md`. The home page version is at `/llms.txt`.
+
+### Why there is no Turnstile screen in front of the pages
+
+- Turnstile needs a browser that runs JavaScript. Most AI crawlers do not, so they would see the check and never reach the Markdown.
+- Googlebot would be stopped too, and the pages would drop out of search. Google's AI answers are built from the same crawl.
+- Every visitor, including people who come from an ad, would wait before seeing anything.
+
+### Rules to keep
+
+- Both versions must say the same thing. Showing bots something different from what people see is called cloaking, and search engines punish it.
+- Do not add Googlebot or Bingbot to `aiReaders`.
+- A header can be faked, so this decides the format only. Never use it to protect something.
+
+Search engines that get the website also read structured data (JSON-LD): the company in `src/app/layout.tsx`, the common questions in the pricing page and an `Article` in each case study.
+
+### Try it
 
 ```bash
-npm run dev     # Start the dev server (Turbopack, hot reload)
-npm run build   # Production build (type-checks, prerenders static/SSG pages)
-npm run start   # Serve the production build locally (run `build` first)
-npm run lint    # Run ESLint
+curl -A "GPTBot/1.3" https://drafttobrand.com/pricing
 ```
 
-## Features
+```bash
+node scripts/check-ai-markdown.mjs https://drafttobrand.com
+```
 
-- **Marketing pages** — Home, About, Services, Work, Pricing, Contact, plus a `/tools` hub for free interactive tools (currently: a bilingual EN/বাংলা product pricing calculator at `/tools/pricing-calculator`, driven by the URL's `?lang=` query param via `next/navigation`).
-- **Case studies**: written in the admin dashboard at `/admin/case-studies` and stored in MongoDB. The studies in `src/lib/data.ts` always show; one saved in the dashboard with the same slug replaces the built-in one. Needs `MONGODB_URI`, the `ADMIN_*` variables, `AUTH_SECRET` and the `CLOUDINARY_*` variables (see `.env.example`).
-- **Contact form** — client-side Zod validation ([`src/lib/contact-schema.ts`](src/lib/contact-schema.ts)) mirrored server-side in the API route, with HTML email notifications sent via Nodemailer.
-- **SEO** — per-page metadata via a shared `pageMetadata()` helper, Open Graph + Twitter Card tags, JSON-LD `Organization` structured data, generated `sitemap.xml` / `robots.txt`.
-- **Analytics** — GA4 + Meta Pixel, loaded non-blocking (`afterInteractive`) so they never delay first paint.
-- **Content Security Policy** and standard security headers (HSTS-adjacent headers, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) configured in [`next.config.ts`](next.config.ts).
+## Contact form
 
-### Case study `.md` files
+1. The browser checks the fields with [`contact-schema.ts`](src/lib/contact-schema.ts) and gets a token from Turnstile.
+2. [`/api/contact`](src/app/api/contact/route.ts) checks the fields again, then asks Cloudflare whether the token is real ([`turnstile.ts`](src/lib/turnstile.ts)).
+3. Two emails go out through Nodemailer: the enquiry to `siteConfig.email`, and a confirmation to the sender.
 
-Drop a `.md` file on the editor and it fills the form. Front matter is the surest way:
+If Cloudflare says no or cannot be reached, nothing is sent, and the visitor is asked to try again or use WhatsApp. What they typed stays in the form.
+
+## Case studies and the dashboard
+
+Log in at `/login`. The dashboard at `/admin/case-studies` creates, edits, publishes and deletes case studies, which are stored in MongoDB.
+
+The case studies in `src/lib/data.ts` always show. Publishing one with the same slug in the dashboard replaces the built-in one on `/case-studies`. `/work` always shows the built-in ones.
+
+To set the password:
+
+```bash
+node scripts/hash-password.mjs "your-password"
+```
+
+Put the printed value in `ADMIN_PASSWORD_HASH`.
+
+### Uploading a case study as a `.md` file
+
+Drop a `.md` file on the editor and it fills in the form. Front matter is the surest way:
 
 ```md
 ---
@@ -161,25 +165,110 @@ metrics:
 The full story goes here.
 ```
 
-Without front matter, the first heading becomes the title, the first paragraph becomes the summary, lines like `**Client:** Name` fill their field, and a "Key numbers" list or table becomes the metrics. Check the reader with `node scripts/check-case-study-import.mjs`.
+Without front matter, the first heading becomes the title, the first paragraph becomes the summary, lines like `**Client:** Name` fill their field, and a "Key numbers" list or table becomes the metrics.
 
-## SEO, performance & accessibility
+## Free tools
 
-This site is actively tuned against Lighthouse audits (mobile). Notable decisions baked into the codebase:
+Both work in English and Bangla (`?lang=bn`).
 
-- Entrance animations never set `opacity: 0` on the first paint of a headline, only a transform. Fading in content at the top of the page delays Largest Contentful Paint.
-- The brand red (`--color-primary: #ff3131`) fails WCAG AA contrast at small text sizes on light backgrounds (~3.66:1). Use `--color-primary-text` (`#c92a2a`, ~5.46:1) for small red text instead; keep `--color-primary` for buttons/large elements/backgrounds where contrast isn't the concern.
-- The logo is self-hosted at `public/logo.png` (resized to 1040px wide via `sharp`) rather than fetched from Cloudinary on every page load — the original Cloudinary asset was an unoptimized ~900 KB, 12,300×3,997px master file, wildly oversized for a ~40px-tall navbar logo.
-- `images.minimumCacheTTL` in `next.config.ts` is set to 1 year, since the remaining remote (Cloudinary) images use version-hashed, effectively immutable URLs.
-- Footer navigation column labels are `<p>`, not headings, so they do not break the heading order on any page.
+- `/tools/pricing-calculator` works out a selling price and the most an ad sale can cost.
+- `/tools/brand-audit-checklist` asks 15 questions, gives a score out of 100 and saves the result with the visitor's phone number in MongoDB.
+
+## Project structure
+
+```
+src/
+  app/
+    (home)/            Public pages: home, about, services, work, pricing, contact, tools, case studies
+    (admin)/           /login and the /admin dashboard
+    api/               contact, brand-audit, case-studies, upload
+    md/                The Markdown version of the public pages
+    layout.tsx         Fonts, default metadata, company structured data
+    globals.css        Colours, fonts, buttons and other shared styles
+    robots.ts          /robots.txt
+    sitemap.ts         /sitemap.xml
+  components/          Grouped by page, plus layout/, shared/ and admin/
+  lib/
+    site.ts            Name, address, contact links, menu links
+    data.ts            Services, prices, FAQ, testimonials, numbers, built-in case studies
+    tools.ts           The list of free tools
+    markdown.ts        Writes the Markdown pages for AI readers
+    turnstile.ts       Verifies the human check with Cloudflare
+    metadata.ts        Title, description and share image for each page
+    case-study-*.ts    Case study rules, database access and .md import
+    auth/              Login, session cookie, rate limit
+    db/                MongoDB connection
+    email/             SMTP and the email design
+  models/              MongoDB models
+  proxy.ts             Sends visitors without a session away from /admin
+scripts/               Password hash and the two checks
+next.config.ts         AI routing, security headers, image hosts, redirects
+```
+
+## How to change common things
+
+| To change | Edit |
+|---|---|
+| Services, prices, FAQ, testimonials, home page numbers, client names | `src/lib/data.ts`. Both versions of the site update |
+| Email, WhatsApp, Calendly, social links, menu | `src/lib/site.ts` |
+| Which AI readers get Markdown | `aiReaders` in `next.config.ts` |
+| Colours, fonts, buttons | `src/app/globals.css` |
+
+**Adding a page:** create it in `src/app/(home)/`, use `pageMetadata()` for its title, add it to `staticRoutes` in `src/app/sitemap.ts`, and add it to `pages` in `src/lib/markdown.ts`. Until the last step is done, AI readers get a 404 for that page.
+
+**Adding a free tool:** add it to `src/lib/tools.ts`, then to `toolComponents` in `src/app/(home)/tools/[slug]/page.tsx` and `previews` in `src/app/(home)/tools/page.tsx`. Its Markdown page appears by itself.
+
+**Adding an outside script, image host or iframe:** allow it in the `Content-Security-Policy` in `next.config.ts`, or the browser will block it.
+
+## Commands and checks
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the site for development |
+| `npm run build` | Builds for production and checks types |
+| `npm run start` | Serves the build. Run `build` first |
+| `npm run lint` | Runs ESLint |
+| `node scripts/check-ai-markdown.mjs http://localhost:3000` | Checks that AI readers get Markdown and everyone else gets the site. The site must be running |
+| `node scripts/check-case-study-import.mjs` | Checks the case study `.md` reader |
+| `node scripts/hash-password.mjs` | Makes the admin password hash |
 
 ## Security
 
-- Strict `Content-Security-Policy` and related headers are set for every route in `next.config.ts`. If you add a new third-party script or image host, update the CSP there (`script-src`, `img-src`, `connect-src`) or it will be blocked in production.
-- Contact form input is validated with Zod on both client and server; never trust `request.json()` without `contactSchema.safeParse()`.
+- A Content Security Policy and other security headers are set for every route in `next.config.ts`.
+- Every API route checks its input with Zod on the server.
+- Admin pages, actions and API routes each check the session themselves (`src/lib/auth/dal.ts`). `proxy.ts` is only the first filter.
+- Login allows 5 wrong tries, then waits 15 minutes. The count is kept in memory, so it starts again when the server restarts.
+- Uploads accept images up to 5 MB, from the admin only.
+
+## Performance and accessibility
+
+- Headlines never start at `opacity: 0`, because that delays Largest Contentful Paint.
+- The brand red `#ff3131` is too light for small text on white. Use `--color-primary-text` (`#c92a2a`) there.
+- The logo is served from `public/logo.png`, not from the 900 KB original on Cloudinary.
+- Optimised images are cached for a year, because Cloudinary addresses change when the image does.
+- Turnstile loads on the contact page only.
+- Animations respect the "reduce motion" setting.
 
 ## Deployment
 
-Deployed on [Vercel](https://vercel.com). Pushing to the production branch triggers a build; `next build` prerenders static and SSG pages (see the route summary printed at build time — `○` static, `●` SSG, `ƒ` dynamic/server-rendered).
+Pushing to the production branch deploys on Vercel. Before the first deploy:
 
-Make sure all required environment variables (see above) are set in the Vercel project's Environment Variables settings before deploying — the contact form will fail at runtime (not at build time) if SMTP variables are missing.
+1. Add the variables above in **Project Settings > Environment Variables**.
+2. Use real Turnstile keys, not the test keys.
+3. Allow the server's IP addresses in MongoDB Atlas under **Network Access**.
+
+After a deploy, run `node scripts/check-ai-markdown.mjs https://drafttobrand.com` and send yourself one message through the contact form.
+
+If the domain is ever put behind Cloudflare, check that **Block AI bots** is off, or AI assistants will not reach the site at all.
+
+## Troubleshooting
+
+| Problem | Likely cause |
+|---|---|
+| "The security check did not pass" on every message | The two Turnstile keys are from different widgets, or only the secret key is set |
+| The Turnstile box shows an error | The hostname is not in the widget's list in Cloudflare |
+| The Turnstile box says "For testing only" | The test site key is still in use |
+| "Could not send your message right now" | SMTP values are wrong. The server log has the reason |
+| "Login is not configured yet" | `ADMIN_EMAIL` or `ADMIN_PASSWORD_HASH` is missing |
+| A new case study does not show | It is still a draft, or less than a minute has passed |
+| An AI assistant still quotes old information | It keeps its own copy until its next visit |

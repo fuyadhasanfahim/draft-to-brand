@@ -34,7 +34,7 @@ export function HomeCta() {
             viewBox="0 0 560 420"
             path="M20 330 C 90 210 200 150 270 200 C 335 250 290 380 210 372 C 130 362 150 240 240 185 C 330 130 430 120 530 40"
             head="M438 40 L530 40 L498 126"
-            width={15}
+            width={21}
             color="#ffffff"
             glow="#ffd0b0"
             className="pointer-events-none absolute right-6 bottom-6 -z-10 w-64 md:right-10 md:bottom-10 md:w-[34%]"

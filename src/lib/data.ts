@@ -18,12 +18,6 @@ export type Service = {
     summary: string;
     icon: ComponentType<IconProps>;
     capabilities: string[];
-    featured?: boolean;
-    portfolioUrl?: string;
-    collaboration?: {
-        partner: string;
-        url: string;
-    };
 };
 
 export const services: Service[] = [
@@ -41,8 +35,6 @@ export const services: Service[] = [
             "Page Speed Optimization",
             "Post-Launch Support",
         ],
-        featured: true,
-        portfolioUrl: "https://fuyadhasanfahim.com/projects",
     },
     {
         slug: "brand-identity",
@@ -177,7 +169,6 @@ export type CaseStudy = {
     strategy: string;
     result: string;
     metrics: { label: string; value: string }[];
-    accent: string;
     image?: string;
 };
 
@@ -201,7 +192,6 @@ export const caseStudies: CaseStudy[] = [
             { label: "Monthly DM Inquiries", value: "3.2×" },
             { label: "Follower Growth", value: "+65%" },
         ],
-        accent: "#ff3131",
     },
     {
         slug: "ultimate-tooth-station",
@@ -222,7 +212,6 @@ export const caseStudies: CaseStudy[] = [
             { label: "Post Engagement Rate", value: "6.8%" },
             { label: "Meta Ad CTR", value: "3.1%" },
         ],
-        accent: "#282a2a",
     },
     {
         slug: "sara-interior-opc",
@@ -243,7 +232,56 @@ export const caseStudies: CaseStudy[] = [
             { label: "Proposal Iterations", value: "4 Rounds" },
             { label: "Positioning Pillars Defined", value: "3" },
         ],
-        accent: "#ff3131",
+    },
+];
+
+export const stats: { value: string; label: string }[] = [
+    { value: "$5M", label: "Revenue moved for clients" },
+    { value: "4.6×", label: "Average return on ad spend" },
+    { value: "98%", label: "Clients who stay with us" },
+    { value: "30+", label: "Brands launched" },
+];
+
+export const clientsSummary =
+    "12 brands in 4 categories are growing with us right now, and we work with businesses in 14 countries.";
+
+export const clients = [
+    "TSC",
+    "The Ultimate Tooth Station",
+    "Cut Out Pixel",
+    "Family Rialto",
+    "An Nisa's World",
+    "Cholo Academy",
+    "Bindu IT",
+    "Bindu Mart",
+    "Fuyad Hasan Fahim",
+];
+
+export const promises: {
+    title: string;
+    text: string;
+    link?: { href: string; label: string };
+}[] = [
+    {
+        title: "The same person, start to finish",
+        text: "Whoever audits your business also runs your ads and reports the results.",
+    },
+    {
+        title: "One scorecard, agreed in week one",
+        text: "We set the goals together before work starts, then measure revenue, pipeline and brand against them.",
+    },
+    {
+        title: "No lock-in",
+        text: "Most clients start with three months and then continue by the quarter. 98% choose to stay.",
+    },
+    {
+        title: "Prices you can see",
+        text: "Monthly plans start at ৳12,000 and every package is listed in full.",
+        link: { href: "/pricing", label: "See pricing" },
+    },
+    {
+        title: "An honest answer about fit",
+        text: "If we are not the right team for you, we say so on the first call.",
     },
 ];
 

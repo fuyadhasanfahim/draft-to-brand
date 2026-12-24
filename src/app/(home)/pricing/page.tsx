@@ -5,6 +5,7 @@ import { CompareTable } from "@/components/pricing/compare-table";
 import { Faq } from "@/components/pricing/faq";
 import { HomeCta } from "@/components/home/cta";
 import { SectionHeading } from "@/components/home/section-heading";
+import { faqs } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -14,9 +15,26 @@ export const metadata = pageMetadata({
   path: "/pricing",
 });
 
+// Closed answers are not in the HTML, so search engines read them from here
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function PricingPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero
         lines={["Every price is", "on this page"]}
         intro="Three monthly plans and no lock-in. What you spend on ads is separate, so you always know what goes to us and what goes to Meta."

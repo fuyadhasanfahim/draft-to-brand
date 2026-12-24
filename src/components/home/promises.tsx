@@ -1,30 +1,7 @@
 import Link from "next/link";
 import { Container } from "../shared/container";
 import { DrawnTick } from "../shared/drawn-tick";
-
-const promises = [
-  {
-    title: "The same person, start to finish",
-    text: "Whoever audits your business also runs your ads and reports the results.",
-  },
-  {
-    title: "One scorecard, agreed in week one",
-    text: "We set the goals together before work starts, then measure revenue, pipeline and brand against them.",
-  },
-  {
-    title: "No lock-in",
-    text: "Most clients start with three months and then continue by the quarter. 98% choose to stay.",
-  },
-  {
-    title: "Prices you can see",
-    text: "Monthly plans start at ৳12,000 and every package is listed in full.",
-    link: { href: "/pricing", label: "See pricing" },
-  },
-  {
-    title: "An honest answer about fit",
-    text: "If we are not the right team for you, we say so on the first call.",
-  },
-];
+import { promises } from "@/lib/data";
 
 export function Promises() {
   return (

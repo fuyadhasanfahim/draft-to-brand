@@ -20,5 +20,3 @@ export const brandAuditSubmissionSchema = z.object({
     categoryBreakdown: z.array(categoryBreakdownSchema).length(brandAuditCategories.length),
     weakCategories: z.array(z.enum(brandAuditCategories)).max(brandAuditCategories.length),
 });
-
-export type BrandAuditSubmissionInput = z.infer<typeof brandAuditSubmissionSchema>;

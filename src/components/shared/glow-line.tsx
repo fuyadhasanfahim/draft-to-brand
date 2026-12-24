@@ -123,13 +123,21 @@ export function GlowLine({
           strokeWidth={width}
           {...draw(0.35, 1.8)}
         />
-        <path
-          d={path}
-          pathLength={1}
-          stroke="#ffd9c2"
-          strokeWidth={width * 0.4}
-          className="animate-spark"
-        />
+        {/* Hidden until the line is drawn, or the spark would run on nothing */}
+        <motion.g
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.3, delay: reduced ? 0 : delay + 2.2 }}
+        >
+          <path
+            d={path}
+            pathLength={1}
+            stroke="#ffd9c2"
+            strokeWidth={width * 0.4}
+            className="animate-spark"
+          />
+        </motion.g>
       </g>
     </svg>
   );

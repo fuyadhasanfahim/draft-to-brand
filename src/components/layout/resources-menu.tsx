@@ -76,7 +76,7 @@ export function ResourcesMenu({
                                     viewBox="0 0 560 420"
                                     path="M20 330 C 90 210 200 150 270 200 C 335 250 290 380 210 372 C 130 362 150 240 240 185 C 330 130 430 120 530 40"
                                     head="M438 40 L530 40 L498 126"
-                                    width={20}
+                                    width={28}
                                     className="absolute top-5 right-5 -z-10 w-36"
                                 />
                                 <span className="font-heading text-2xl font-bold tracking-[-0.025em]">

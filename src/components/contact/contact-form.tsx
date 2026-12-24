@@ -1,10 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import type { z } from "zod";
 import { motion } from "framer-motion";
 import { DrawnTick } from "../shared/drawn-tick";
 import { contactSchema } from "@/lib/contact-schema";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (el: HTMLElement, options: Record<string, string>) => string;
+      reset: (widgetId: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 type Errors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
 
@@ -24,6 +37,27 @@ export function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [budget, setBudget] = useState<string>("");
+  const turnstileBox = useRef<HTMLDivElement>(null);
+  const turnstileId = useRef<string | null>(null);
+
+  function renderTurnstile() {
+    if (!turnstileSiteKey || !turnstileBox.current || turnstileId.current) return;
+    turnstileId.current =
+      window.turnstile?.render(turnstileBox.current, {
+        sitekey: turnstileSiteKey,
+        theme: "light",
+        // The normal box is 300px wide, more than the card has on a phone
+        size: turnstileBox.current.offsetWidth < 300 ? "compact" : "flexible",
+      }) ?? null;
+  }
+
+  useEffect(
+    () => () => {
+      if (turnstileId.current) window.turnstile?.remove(turnstileId.current);
+      turnstileId.current = null;
+    },
+    [],
+  );
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,13 +80,19 @@ export function ContactForm() {
       return;
     }
     setErrors({});
+    // Turnstile adds this field to the form once the visitor passes
+    const turnstileToken = String(fd.get("cf-turnstile-response") || "");
+    if (turnstileSiteKey && !turnstileToken) {
+      setSubmitError("Please wait for the security check to finish, then send again.");
+      return;
+    }
     setSubmitError(null);
     setSubmitting(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({ ...parsed.data, turnstileToken }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -63,6 +103,8 @@ export function ContactForm() {
       setSubmitError(
         err instanceof Error ? err.message : "Something went wrong. Please try again.",
       );
+      // A token works once, so the next try needs a new one
+      if (turnstileId.current) window.turnstile?.reset(turnstileId.current);
     } finally {
       setSubmitting(false);
     }
@@ -180,6 +222,17 @@ export function ContactForm() {
           </span>
         )}
       </div>
+
+      {turnstileSiteKey && (
+        <>
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+            onReady={renderTurnstile}
+          />
+          {/* Holds its height so the button does not jump when the check appears */}
+          <div ref={turnstileBox} className="min-h-[65px] max-w-[300px]" />
+        </>
+      )}
 
       {submitError && (
         <span role="alert" className="text-sm text-[color:var(--color-primary-text)]">

@@ -74,32 +74,7 @@ a:focus-visible {
     letter-spacing: -0.04em;
     line-height: 0.95;
   }
-  .gradient-text {
-    background: linear-gradient(180deg, #282a2a 0%, #6b6e6e 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
   /* Liquid glass system */
-  .glass {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      0 1px 0 rgba(40, 42, 42, 0.04),
-      0 12px 32px rgba(40, 42, 42, 0.08);
-  }
-  .glass-dark {
-    background: rgba(40, 42, 42, 0.6);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 12px 32px rgba(0, 0, 0, 0.3);
-  }
   .glass-card {
     background: linear-gradient(
       180deg,
@@ -113,16 +88,6 @@ a:focus-visible {
       inset 0 1px 0 rgba(255, 255, 255, 0.7),
       0 1px 2px rgba(40, 42, 42, 0.04),
       0 16px 40px -12px rgba(40, 42, 42, 0.08);
-  }
-  .glass-floating {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: saturate(180%) blur(28px);
-    -webkit-backdrop-filter: saturate(180%) blur(28px);
-    border: 1px solid rgba(40, 42, 42, 0.06);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      0 2px 6px rgba(40, 42, 42, 0.04),
-      0 24px 60px -16px rgba(40, 42, 42, 0.12);
   }
 
   /* Buttons: a bright top edge, a tight halo, then a wide soft one */
@@ -267,13 +232,6 @@ a:focus-visible {
       linear-gradient(90deg, rgba(40, 42, 42, 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
   }
-  .bg-dot {
-    background-image: radial-gradient(
-      rgba(40, 42, 42, 0.12) 1px,
-      transparent 1px
-    );
-    background-size: 24px 24px;
-  }
 
   /* Home headline: each line rises out of its own mask, once, on load */
   @keyframes rise {
@@ -292,6 +250,16 @@ a:focus-visible {
   }
   .animate-enter {
     animation: enter 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Client names: slides by one of its two copies, then repeats */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 50s linear infinite;
   }
 
   /* A spark that travels along a pathLength=1 line */
@@ -324,15 +292,5 @@ a:focus-visible {
       linear-gradient(rgba(40, 42, 42, 0.06) 1px, transparent 1px),
       linear-gradient(90deg, rgba(40, 42, 42, 0.06) 1px, transparent 1px);
     background-size: 28px 28px;
-  }
-
-  /* Glow */
-  .glow-primary {
-    background: radial-gradient(
-      ellipse at center,
-      rgba(255, 49, 49, 0.25) 0%,
-      rgba(255, 49, 49, 0) 60%
-    );
-    filter: blur(40px);
   }
 }

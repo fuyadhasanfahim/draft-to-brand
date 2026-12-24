@@ -3,6 +3,7 @@ import { contactSchema } from "@/lib/contact-schema";
 import { renderEmailTemplate } from "@/lib/email/template";
 import { sendMail } from "@/lib/email/mailer";
 import { siteConfig } from "@/lib/site";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -12,6 +13,13 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Invalid submission.", issues: parsed.error.issues },
       { status: 400 },
+    );
+  }
+
+  if (!(await verifyTurnstile(body.turnstileToken))) {
+    return NextResponse.json(
+      { error: "The security check did not pass. Please try again, or message us on WhatsApp." },
+      { status: 403 },
     );
   }
 

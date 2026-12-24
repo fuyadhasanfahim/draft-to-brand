@@ -7,5 +7,3 @@ export const contactSchema = z.object({
   budget: z.string().min(1, "Choose one, or pick Not sure yet."),
   message: z.string().min(20, "Tell us a little more, at least 20 characters."),
 });
-
-export type ContactInput = z.infer<typeof contactSchema>;
