@@ -1,6 +1,6 @@
 import { Container } from "../shared/container";
 
-const logos = [
+const clients = [
   "TSC",
   "The Ultimate Tooth Station",
   "Cut Out Pixel",
@@ -12,27 +12,19 @@ const logos = [
   "Fuyad Hasan Fahim",
 ];
 
-export function LogoMarquee() {
+export function Clients() {
   return (
-    <section className="border-y border-[color:var(--color-border)] bg-surface py-10">
-      <Container>
-        <div className="flex flex-col items-center gap-6 md:flex-row md:gap-12">
-          <p className="shrink-0 text-center text-[11px] uppercase tracking-[0.2em] text-muted md:max-w-[200px] md:text-left md:text-xs">
-            Trusted by ambitious teams in 14 countries.
-          </p>
-          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-            <div className="flex w-max animate-marquee gap-10 md:gap-14">
-              {[...logos, ...logos].map((name, i) => (
-                <span
-                  key={i}
-                  className="text-display whitespace-nowrap text-xl font-medium tracking-tight text-foreground/40 md:text-3xl"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+    <section className="py-16 md:py-20">
+      <Container className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-16">
+        <p className="text-base leading-6 text-muted">
+          12 brands in 4 categories are growing with us right now, and we work
+          with businesses in 14 countries.
+        </p>
+        <ul className="flex flex-wrap gap-x-9 gap-y-3 font-heading text-2xl font-bold tracking-[-0.02em] md:text-[1.75rem]">
+          {clients.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

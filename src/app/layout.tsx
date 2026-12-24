@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import { Inter, Instrument_Serif, Hind_Siliguri } from 'next/font/google';
+import {
+    Caveat_Brush,
+    Hind_Siliguri,
+    Inter,
+    Red_Hat_Display,
+} from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/lib/site';
 
@@ -9,11 +14,18 @@ const display = Inter({
     display: 'swap',
 });
 
-const serif = Instrument_Serif({
-    variable: '--font-serif',
+// Matches the geometric "Brand" in the logo
+const heading = Red_Hat_Display({
+    variable: '--font-heading',
+    subsets: ['latin'],
+    display: 'swap',
+});
+
+// Matches the handwritten "Draft" in the logo
+const hand = Caveat_Brush({
+    variable: '--font-hand',
     subsets: ['latin'],
     weight: '400',
-    style: ['normal', 'italic'],
     display: 'swap',
 });
 
@@ -27,7 +39,7 @@ const bengali = Hind_Siliguri({
 export const metadata: Metadata = {
     title: {
         default: `${siteConfig.name} | ${siteConfig.tagline}`,
-        template: `%s · ${siteConfig.name}`,
+        template: `%s | ${siteConfig.name}`,
     },
     description: siteConfig.description,
     metadataBase: new URL(siteConfig.url),
@@ -82,7 +94,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${display.variable} ${serif.variable} ${bengali.variable} h-full antialiased`}
+            className={`${display.variable} ${heading.variable} ${hand.variable} ${bengali.variable} h-full antialiased`}
             data-scroll-behavior="smooth"
         >
             <body className="min-h-full overflow-x-hidden bg-background text-foreground">

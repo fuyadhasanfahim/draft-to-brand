@@ -21,4 +21,4 @@ export function getCloudinary() {
     return cloudinary;
 }
 
-export const CLOUDINARY_FOLDER = 'draft-to-brand/blog';
+export const CLOUDINARY_FOLDER = 'draft-to-brand/case-studies';

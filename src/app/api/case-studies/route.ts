@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getCurrentAdmin } from '@/lib/auth/dal';
-import { createBlogSchema, blogStatuses, type BlogStatus } from '@/lib/blog-schema';
-import { createBlog, listBlogs, BlogSlugTakenError } from '@/lib/blog-service';
-import { revalidateBlog } from '@/lib/blog-revalidate';
+import { createCaseStudySchema, caseStudyStatuses, type CaseStudyStatus } from '@/lib/case-study-schema';
+import { createCaseStudy, listCaseStudies, CaseStudySlugTakenError } from '@/lib/case-study-service';
+import { revalidateCaseStudies } from '@/lib/case-study-revalidate';
 
 export async function GET(request: Request) {
     const admin = await getCurrentAdmin();
@@ -12,17 +12,17 @@ export async function GET(request: Request) {
 
     const statusParam = new URL(request.url).searchParams.get('status');
     const status =
-        statusParam && (blogStatuses as readonly string[]).includes(statusParam)
-            ? (statusParam as BlogStatus)
+        statusParam && (caseStudyStatuses as readonly string[]).includes(statusParam)
+            ? (statusParam as CaseStudyStatus)
             : undefined;
 
     try {
-        const blogs = await listBlogs({ status });
-        return NextResponse.json({ blogs });
+        const caseStudies = await listCaseStudies({ status });
+        return NextResponse.json({ caseStudies });
     } catch (error) {
-        console.error('Failed to list blogs:', error);
+        console.error('Failed to list case studies:', error);
         return NextResponse.json(
-            { error: 'Could not load blogs right now.' },
+            { error: 'Could not load case studies right now.' },
             { status: 502 },
         );
     }
@@ -35,25 +35,25 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json().catch(() => null);
-    const parsed = createBlogSchema.safeParse(body);
+    const parsed = createCaseStudySchema.safeParse(body);
     if (!parsed.success) {
         return NextResponse.json(
-            { error: 'Invalid blog data.', issues: parsed.error.issues },
+            { error: 'Invalid case study data.', issues: parsed.error.issues },
             { status: 400 },
         );
     }
 
     try {
-        const blog = await createBlog(parsed.data, admin.name);
-        revalidateBlog(blog.slug);
-        return NextResponse.json({ blog }, { status: 201 });
+        const caseStudy = await createCaseStudy(parsed.data);
+        revalidateCaseStudies(caseStudy.slug);
+        return NextResponse.json({ caseStudy }, { status: 201 });
     } catch (error) {
-        if (error instanceof BlogSlugTakenError) {
+        if (error instanceof CaseStudySlugTakenError) {
             return NextResponse.json({ error: error.message }, { status: 409 });
         }
-        console.error('Failed to create blog:', error);
+        console.error('Failed to create case study:', error);
         return NextResponse.json(
-            { error: 'Could not save the blog right now.' },
+            { error: 'Could not save the case study right now.' },
             { status: 502 },
         );
     }

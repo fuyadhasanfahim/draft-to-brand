@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 
-/** Refresh the public blog pages after a create / update / delete. */
-export function revalidateBlog(slug?: string): void {
-    revalidatePath('/blog');
-    if (slug) revalidatePath(`/blog/${slug}`);
+/** Refresh the public case study pages after a create / update / delete. */
+export function revalidateCaseStudies(slug?: string): void {
+    revalidatePath('/case-studies');
+    if (slug) revalidatePath(`/case-studies/${slug}`);
 }

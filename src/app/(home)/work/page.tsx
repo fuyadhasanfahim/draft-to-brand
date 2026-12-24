@@ -1,140 +1,162 @@
 import Image from "next/image";
+import Link from "next/link";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { Container } from "@/components/shared/container";
-import { Badge } from "@/components/shared/badge";
-import { caseStudies } from "@/lib/data";
-import { Reveal } from "@/components/shared/animations";
+import { PageHero } from "@/components/shared/page-hero";
+import { FillText } from "@/components/home/fill-text";
 import { HomeCta } from "@/components/home/cta";
-import { ExpandableCard } from "@/components/shared/expandable-card";
+import { caseStudies } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
-  title: "Work: Selected Case Studies",
+  title: "Work: Client Results",
   description:
-    "Selected case studies from brands we've shaped from draft to category leader.",
+    "Where our clients started, what we did and the numbers that changed.",
   path: "/work",
 });
 
 export default function WorkPage() {
   return (
     <>
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28">
-        <Container>
-          <Reveal>
-            <Badge>Selected Work</Badge>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="text-display mt-6 max-w-5xl text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl lg:text-[88px]">
-              Stories that
-              <br />
-              <span className="text-serif italic font-normal text-muted">
-                compounded into categories.
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              Long engagements with ambitious teams. Each one started as a
-              draft, became a brand, and is still compounding today.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section className="py-12">
-        <Container>
-          <div className="flex flex-col gap-32">
-            {caseStudies.map((c, i) => (
-              <article
+      <PageHero
+        lines={["Where they started,", "where they are now"]}
+        intro="Businesses that came to us with good work and no system around it, and the numbers that moved."
+        aside={
+          <ul>
+            {caseStudies.map((c) => (
+              <li
                 key={c.slug}
-                id={c.slug}
-                className="grid scroll-mt-32 grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16"
+                className="border-t border-white/15 last:border-b"
               >
-                <div className="flex flex-col gap-6 lg:col-span-5">
-                  <div className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted">
-                    <span>{c.industry}</span>
-                    <span>·</span>
-                    <span>{c.year}</span>
-                  </div>
-                  <h2 className="text-display text-3xl font-medium leading-[1] sm:text-4xl md:text-5xl">
-                    {c.title}
-                  </h2>
-                  <p className="text-lg leading-relaxed text-muted">
-                    {c.summary}
-                  </p>
-                  <div className="mt-2 grid grid-cols-3 gap-3 border-t border-[color:var(--color-border)] pt-6 md:gap-4">
-                    {c.metrics.map((m) => (
-                      <div key={m.label} className="min-w-0">
-                        <div className="text-display text-2xl font-medium break-words md:text-4xl">
-                          {m.value}
-                        </div>
-                        <div className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted md:text-[11px] md:tracking-[0.16em]">
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <Link
+                  href={`#${c.slug}`}
+                  className="group flex items-baseline justify-between gap-6 py-4"
+                >
+                  <span className="text-lg text-white/80 transition-colors group-hover:text-white">
+                    {c.client}
+                  </span>
+                  <span className="shrink-0 font-heading text-2xl font-bold tracking-[-0.03em] transition group-hover:text-primary group-hover:[text-shadow:0_0_24px_rgba(255,49,49,0.8)]">
+                    {c.metrics[0].value}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        }
+      />
 
-                <div className="lg:col-span-7">
-                  <div
-                    className="group relative aspect-[4/3] overflow-hidden rounded-3xl"
-                    style={{
-                      background:
-                        c.accent === "#ff3131"
-                          ? `linear-gradient(135deg, #ff3131 0%, #c62525 50%, #7a1818 100%)`
-                          : `linear-gradient(135deg, #282a2a 0%, #1a1c1c 100%)`,
-                    }}
-                  >
+      {caseStudies.map((c, i) => {
+        const [lead, ...rest] = c.metrics;
+        const flipped = i % 2 === 1;
+        return (
+          <article
+            key={c.slug}
+            id={c.slug}
+            className={cn("scroll-mt-10 py-20 md:py-32", flipped && "bg-paper")}
+          >
+            <Container>
+              <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+                <div
+                  className={cn("relative lg:col-span-6", flipped && "lg:order-2")}
+                >
+                  {/* The draft outline the finished piece sits on */}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-0 rounded-[28px] border-2 border-dashed border-foreground/25",
+                      flipped
+                        ? "translate-x-3 translate-y-3 md:translate-x-5 md:translate-y-5"
+                        : "-translate-x-3 translate-y-3 md:-translate-x-5 md:translate-y-5",
+                    )}
+                  />
+                  <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-40px_rgba(24,25,25,0.55)]">
                     {c.image && (
                       <Image
                         src={c.image}
-                        alt={c.title || `${c.industry} case study`}
+                        alt={`${c.client}, ${c.industry}`}
                         fill
-                        sizes="(min-width: 1024px) 60vw, 100vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        preload={i === 0}
+                        sizes="(min-width: 1024px) 600px, 100vw"
+                        className="object-cover"
+                        loading={i === 0 ? "eager" : "lazy"}
                       />
                     )}
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22><circle cx=%221%22 cy=%221%22 r=%221%22 fill=%22white%22 opacity=%220.07%22/></svg>')]"
-                    />
-                    <div className="relative flex h-full flex-col justify-between p-8 text-white opacity-0 transition-all duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100 [transform:translateY(10px)] group-hover:[transform:translateY(0)] group-focus-within:[transform:translateY(0)] md:p-12">
-                      <div className="flex items-start justify-between">
-                        <div className="text-display text-5xl font-medium leading-none">
-                          {String(i + 1).padStart(2, "0")}
-                        </div>
-                        <div className="rounded-full border border-white/20 px-3 py-1 text-xs uppercase tracking-[0.16em] text-white/80">
-                          {c.industry}
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-serif text-3xl italic leading-tight text-white/80 sm:text-4xl md:text-6xl">
-                          {c.industry}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 grid grid-cols-1 items-start gap-4 md:grid-cols-3">
-                    {[
-                      { label: "Challenge", body: c.challenge },
-                      { label: "Strategy", body: c.strategy },
-                      { label: "Result", body: c.result },
-                    ].map((b) => (
-                      <ExpandableCard key={b.label} label={b.label} body={b.body} />
-                    ))}
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+
+                <div className="lg:col-span-6">
+                  <p className="text-lg text-muted">
+                    {c.client}, {c.year}
+                  </p>
+                  <h2 className="mt-2 font-heading text-3xl leading-[1.05] font-bold tracking-[-0.035em] text-balance md:text-[2.75rem]">
+                    {c.title}
+                  </h2>
+                  <p className="mt-10 font-heading font-extrabold tracking-[-0.05em] tabular-nums">
+                    <FillText
+                      className={cn(
+                        flipped && "[--outline-fill:var(--color-paper)]",
+                        lead.value.length > 6
+                          ? "text-[clamp(3rem,6vw,5rem)]"
+                          : "text-[clamp(5rem,10vw,8.5rem)]",
+                        "leading-[0.9]",
+                      )}
+                    >
+                      {lead.value}
+                    </FillText>
+                    <span className="mt-3 block text-lg leading-7 font-bold tracking-[-0.01em]">
+                      {lead.label}
+                    </span>
+                  </p>
+                  <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
+                    {rest.map((m) => (
+                      <div
+                        key={m.label}
+                        className="flex flex-col-reverse justify-end gap-1"
+                      >
+                        <dt className="text-base text-muted">{m.label}</dt>
+                        <dd className="font-heading text-3xl font-bold tracking-[-0.03em] tabular-nums">
+                          {m.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+
+              <div className="mt-16 grid gap-10 border-t border-foreground/15 pt-10 md:grid-cols-3 md:gap-12">
+                {[
+                  { title: "Where they started", text: c.challenge },
+                  { title: "What we did", text: c.strategy },
+                  { title: "Where they are now", text: c.result },
+                ].map((part) => (
+                  <div key={part.title}>
+                    <h3 className="font-heading text-xl font-bold tracking-[-0.02em]">
+                      {part.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-7 text-muted">
+                      {part.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Container>
+          </article>
+        );
+      })}
+
+      <Container className="flex flex-col items-start justify-between gap-6 pb-20 md:flex-row md:items-center md:pb-28">
+        <p className="max-w-xl font-heading text-2xl leading-tight font-bold tracking-[-0.025em] md:text-3xl">
+          Want the long version, step by step?
+        </p>
+        <Link href="/case-studies" className="btn-secondary group">
+          Read the case studies
+          <IconArrowUpRight
+            size={18}
+            stroke={1.75}
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </Link>
+      </Container>
 
       <HomeCta />
     </>

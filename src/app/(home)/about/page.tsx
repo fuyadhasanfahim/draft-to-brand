@@ -1,194 +1,82 @@
 import { Container } from "@/components/shared/container";
-import { Badge } from "@/components/shared/badge";
-import { Reveal } from "@/components/shared/animations";
-import { SectionHeader } from "@/components/shared/section-header";
-import { timeline, values, processSteps } from "@/lib/data";
+import { DotLine } from "@/components/shared/dot-line";
+import { DrawnTick } from "@/components/shared/drawn-tick";
+import { PageHero } from "@/components/shared/page-hero";
 import { HomeCta } from "@/components/home/cta";
+import { Process } from "@/components/home/process";
+import { timeline, values } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "About: Our Studio",
   description:
-    "Draft To Brand is a digital marketing and brand management studio. We consult a brand from draft to brand.",
+    "Draft To Brand is a digital marketing and brand management studio from Gaibandha, Bangladesh.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28">
+      <PageHero
+        lines={["It started with one", "founder and a laptop"]}
+        intro="Draft To Brand is a marketing and brand management studio from Bangladesh. We work with clinics, IT firms, shops and local businesses that want a plan they can follow."
+      >
+        <DotLine row className="mt-16 md:mt-24">
+          {timeline.map((t) => (
+            <div key={t.year}>
+              <p className="font-heading text-6xl leading-none font-extrabold tracking-[-0.05em] tabular-nums md:text-7xl">
+                {t.year}
+              </p>
+              <h2 className="mt-4 font-heading text-2xl font-bold tracking-[-0.02em]">
+                {t.title}
+              </h2>
+              <p className="mt-2 max-w-sm text-base leading-7 text-white/70">
+                {t.description}
+              </p>
+            </div>
+          ))}
+        </DotLine>
+      </PageHero>
+
+      <section className="py-24 md:py-36">
         <Container>
-          <Reveal>
-            <Badge>About the studio</Badge>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="text-display mt-6 max-w-5xl text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl lg:text-[96px]">
-              A studio that
-              <br />
-              <span className="text-serif italic font-normal text-muted">
-                consults a brand
-              </span>
-              <br />
-              from draft to a brand.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-10 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              Draft to Brand is a digital marketing and brand management studio based in Bangladesh. We work with clinics, IT firms, and local businesses that are done improvising, and ready to grow with a plan.
-            </p>
-          </Reveal>
+          <p className="max-w-5xl font-heading text-[2rem] leading-[1.12] font-bold tracking-[-0.035em] text-balance md:text-[3.5rem]">
+            A small business deserves the same quality of marketing as a big
+            one. That belief is why this studio exists.
+          </p>
+          <p className="mt-8 max-w-xl text-lg leading-7 text-muted">
+            The person who plans your strategy is also the one who reports what it
+            did, with the real numbers.
+          </p>
         </Container>
       </section>
 
-      {/* Mission / Vision */}
-      <section className="py-20 md:py-28">
-        <Container>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {[
-              {
-                label: "Mission",
-                title: "Turn drafts into brands worth remembering.",
-                body: "We exist for the founders and CMOs who refuse to settle for ordinary work. Our mission is to bring strategic clarity, editorial taste and operator execution to every brand we touch.",
-              },
-              {
-                label: "Vision",
-                title: "Brand is the longest-compounding asset.",
-                body: "We believe brand and growth are one discipline, not two. Companies that treat them as such will outpace the rest of the decade.",
-              },
-              {
-                label: "Promise",
-                title: "One team. Honest numbers. Work you can check.",
-                body: "No juniors quietly running your account. Every report is real, the same person who plans your strategy is the one reporting on what it actually did.",
-              },
-            ].map((b) => (
-              <div
-                key={b.label}
-                className="flex flex-col gap-5 rounded-3xl border border-[color:var(--color-border)] bg-white p-7 md:p-10"
-              >
-                <span className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-primary-text)]">
-                  {b.label}
-                </span>
-                <h3 className="text-display text-2xl font-medium leading-tight md:text-3xl">
-                  {b.title}
+      <section className="bg-paper py-24 md:py-32">
+        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <h2 className="font-heading text-4xl leading-[1.02] font-bold tracking-[-0.035em] text-balance md:text-6xl lg:col-span-4">
+            How we make decisions
+          </h2>
+          <ul className="grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:col-span-8">
+            {values.map((v) => (
+              <li key={v.title}>
+                <DrawnTick className="w-12" />
+                <h3 className="mt-5 font-heading text-2xl leading-tight font-bold tracking-[-0.025em] md:text-[1.75rem]">
+                  {v.title}
                 </h3>
-                <p className="text-[15px] leading-relaxed text-muted">
-                  {b.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Values */}
-      <section className="bg-surface py-20 md:py-28">
-        <Container>
-          <SectionHeader
-            eyebrow="Values"
-            title={
-              <>
-                What we hold to
-                <br />
-                <span className="text-serif italic font-normal text-muted">
-                  on every project.
-                </span>
-              </>
-            }
-          />
-          <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-[color:var(--color-border)] bg-[color:var(--color-border)] md:grid-cols-2 lg:grid-cols-4">
-            {values.map((v, i) => (
-              <div
-                key={v.title}
-                className="flex flex-col gap-4 bg-background p-8 md:p-10"
-              >
-                <span className="text-display text-3xl font-medium text-muted/30">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-display text-2xl font-medium">{v.title}</h3>
-                <p className="text-[15px] leading-relaxed text-muted">
+                <p className="mt-2 text-lg leading-7 text-muted">
                   {v.description}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      {/* Timeline */}
-      <section className="py-20 md:py-28">
-        <Container>
-          <SectionHeader
-            eyebrow="Timeline"
-            title={
-              <>
-                A short history
-                <br />
-                <span className="text-serif italic font-normal text-muted">
-                  of the studio.
-                </span>
-              </>
-            }
-          />
-          <div className="mt-16 flex flex-col">
-            {timeline.map((t, i) => (
-              <div
-                key={t.year}
-                className="grid grid-cols-1 gap-6 border-t border-[color:var(--color-border)] py-10 md:grid-cols-12"
-              >
-                <div className="md:col-span-2">
-                  <span className="text-display text-3xl font-medium text-[#ff3131]">
-                    {t.year}
-                  </span>
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="text-display text-2xl font-medium leading-tight md:text-3xl">
-                    {t.title}
-                  </h3>
-                </div>
-                <p className="text-lg leading-relaxed text-muted md:col-span-6">
-                  {t.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Process />
 
-      {/* Process condensed */}
-      <section className="bg-[#282a2a] py-20 text-white md:py-28">
-        <Container>
-          <SectionHeader
-            eyebrow="Process"
-            title={
-              <span className="text-white">
-                How we work,
-                <br />
-                <span className="text-serif italic font-normal text-white/60">
-                  every engagement.
-                </span>
-              </span>
-            }
-          />
-          <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-5">
-            {processSteps.map((s) => (
-              <div
-                key={s.number}
-                className="flex flex-col gap-3 bg-[#282a2a] p-6 md:p-8"
-              >
-                <span className="text-xs uppercase tracking-[0.18em] text-white/40">
-                  {s.number}
-                </span>
-                <h4 className="text-display text-xl font-medium">{s.title}</h4>
-                <p className="text-sm leading-relaxed text-white/60">
-                  {s.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <HomeCta />
+      <div className="pt-24 md:pt-32">
+        <HomeCta />
+      </div>
     </>
   );
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-/** On-brand page header for admin screens — mirrors the marketing SectionHeader. */
+/** Page header for the admin screens. */
 export function PageHeader({
     eyebrow,
     title,

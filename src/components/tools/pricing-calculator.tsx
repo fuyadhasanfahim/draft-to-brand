@@ -11,10 +11,10 @@ type OrderType = 'cod' | 'prepaid';
 
 const COLORS: Record<string, string> = {
     cogs: '#282a2a',
-    delivery: '#b8860b',
-    operational: '#5c7a9a',
+    delivery: '#8b8e8e',
+    operational: '#c9cbcb',
     marketing: '#ff3131',
-    profit: '#1e7a4c',
+    profit: '#ff8a3d',
 };
 
 function fmt(n: number) {
@@ -28,21 +28,21 @@ function toNum(value: string) {
 const copy = {
     en: {
         cards: {
-            cost: { title: 'Step 1 | Product Cost', sub: 'How much it costs to make or source one unit' },
+            cost: { title: 'Step 1: Product Cost', sub: 'How much it costs to make or source one unit' },
             delivery: {
-                title: 'Step 2 | Delivery & Returns',
+                title: 'Step 2: Delivery & Returns',
                 sub: 'Courier cost, and the loss when an order gets returned',
             },
             operational: {
-                title: 'Step 3 | Operational Cost',
+                title: 'Step 3: Operational Cost',
                 sub: 'Office, salaries, tools, the share that lands on each unit',
             },
             marketing: {
-                title: 'Step 4 | Marketing & Profit',
+                title: 'Step 4: Marketing & Profit',
                 sub: 'How much of the selling price goes to ads, and how much profit you want to keep',
             },
             cpr: {
-                title: 'Step 5 | Ads Manager Check (CPR)',
+                title: 'Step 5: Ads Manager check (CPR)',
                 sub: 'Pick your order type. The Max CPR number below is your limit.',
             },
         },
@@ -87,18 +87,18 @@ const copy = {
     },
     bn: {
         cards: {
-            cost: { title: 'ধাপ ১ | প্রোডাক্ট কস্ট', sub: 'প্রতি ইউনিট প্রোডাক্ট বানাতে/কিনতে কত খরচ হয়' },
-            delivery: { title: 'ধাপ ২ | ডেলিভারি ও রিটার্ন', sub: 'কুরিয়ার কস্ট এবং রিটার্ন হলে যে লস হয়' },
+            cost: { title: 'ধাপ ১: প্রোডাক্ট কস্ট', sub: 'প্রতি ইউনিট প্রোডাক্ট বানাতে/কিনতে কত খরচ হয়' },
+            delivery: { title: 'ধাপ ২: ডেলিভারি ও রিটার্ন', sub: 'কুরিয়ার কস্ট এবং রিটার্ন হলে যে লস হয়' },
             operational: {
-                title: 'ধাপ ৩ | অপারেশনাল কস্ট',
+                title: 'ধাপ ৩: অপারেশনাল কস্ট',
                 sub: 'অফিস, স্যালারি, টুলস, প্রতি ইউনিটে যতটুকু ভাগে পড়ে',
             },
             marketing: {
-                title: 'ধাপ ৪ | মার্কেটিং ও প্রফিট',
+                title: 'ধাপ ৪: মার্কেটিং ও প্রফিট',
                 sub: 'Ads বাজেট বিক্রয়মূল্যের কত % রাখতে চাও, আর কত % প্রফিট রাখতে চাও',
             },
             cpr: {
-                title: 'ধাপ ৫ | Ads Manager Check (CPR)',
+                title: 'ধাপ ৫: Ads Manager check (CPR)',
                 sub: 'Order type বসাও। নিচে যে Max CPR নাম্বার আসবে, সেটাই তোমার লিমিট।',
             },
         },
@@ -165,7 +165,7 @@ function summaryBody(lang: Lang, baseCost: string, sp: string, maxCpr: string) {
             and you&apos;ll be in profit.
             <br />
             <br />
-            👉 One number to remember: <b className="text-[color:var(--color-primary-text)]">Max CPR = ৳{maxCpr}</b>. That means if
+            One number to remember: <b className="text-[color:var(--color-primary-text)]">Max CPR = ৳{maxCpr}</b>. That means if
             Facebook Ads Manager spends more than ৳{maxCpr} to bring in each sale (Result), you&apos;re losing
             money, pause the campaign and optimize. If CPR stays below that, you&apos;re profitable.
         </>
@@ -175,7 +175,7 @@ function summaryBody(lang: Lang, baseCost: string, sp: string, maxCpr: string) {
             এটা <b className="text-[color:var(--color-primary-text)]">৳{sp}</b> দামে বিক্রি করলে তুমি প্রফিটে থাকবে।
             <br />
             <br />
-            👉 এখন মনে রাখার মতো একটাই নাম্বার: <b className="text-[color:var(--color-primary-text)]">Max CPR = ৳{maxCpr}</b>। মানে
+            এখন মনে রাখার মতো একটাই নাম্বার: <b className="text-[color:var(--color-primary-text)]">Max CPR = ৳{maxCpr}</b>। মানে
             Facebook Ads Manager-এ প্রতিটা সেল (Result) আনতে যদি ৳{maxCpr}-এর বেশি খরচ হয়ে যায়, তাহলে বুঝবে
             তুমি লসে যাচ্ছ, ক্যাম্পেইন বন্ধ করে optimize করতে হবে। আর CPR যদি এর কম থাকে, তাহলে তুমি প্রফিটে
             আছ।
@@ -283,8 +283,8 @@ function Field({
 
 function Card({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
     return (
-        <div className="rounded-3xl border border-[color:var(--color-border)] bg-background p-6 md:p-7">
-            <h2 className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-[color:var(--color-primary-text)]">
+        <div className="rounded-[28px] border border-[color:var(--color-border)] bg-background p-6 md:p-7">
+            <h2 className="mb-1 font-heading text-xl font-bold tracking-[-0.02em]">
                 {title}
             </h2>
             {sub && <p className="mb-5 text-sm text-muted">{sub}</p>}
@@ -502,12 +502,11 @@ function PricingCalculatorView({ lang, onLangChange }: { lang: Lang; onLangChang
 
                 {/* RESULT COLUMN */}
                 <div className="lg:sticky lg:top-24">
-                    <div className="relative overflow-hidden rounded-3xl bg-[color:var(--color-dark)] p-7 text-white">
-                        <div aria-hidden className="glow-primary absolute -right-10 -top-16 h-56 w-56" />
-                        <div className="relative text-xs font-semibold uppercase tracking-[0.12em] text-[#ff9d9d]">
+                    <div className="relative overflow-hidden rounded-[28px] bg-ink bg-[radial-gradient(26rem_18rem_at_100%_0%,rgba(255,49,49,0.4),transparent_70%)] p-7 text-white">
+                        <div className="relative text-lg text-white/75">
                             {t.resultLabel}
                         </div>
-                        <div className="text-display relative mt-2.5 flex items-baseline gap-2 text-5xl font-medium md:text-6xl">
+                        <div className="font-heading relative mt-2.5 flex items-baseline gap-2 text-5xl font-bold tracking-[-0.03em] md:text-6xl">
                             <span className="text-2xl font-semibold text-[#ff9d9d]">৳</span>
                             {fmt(result.sp)}
                         </div>
@@ -520,9 +519,9 @@ function PricingCalculatorView({ lang, onLangChange }: { lang: Lang; onLangChang
                                 <div className="text-xs text-white/60">{t.breakeven}</div>
                                 <div className="mt-1.5 text-lg font-semibold">৳{fmt(result.breakeven)}</div>
                             </div>
-                            <div className="rounded-2xl border border-[#1e7a4c]/30 bg-[#1e7a4c]/15 p-4">
+                            <div className="rounded-2xl border border-[#ff8a3d]/30 bg-[#ff8a3d]/10 p-4">
                                 <div className="text-xs text-white/60">{t.profitPerUnit}</div>
-                                <div className="mt-1.5 text-lg font-semibold text-[#5fd899]">
+                                <div className="mt-1.5 text-lg font-semibold text-[#ff8a3d]">
                                     ৳{fmt(result.profitAmount)}
                                 </div>
                             </div>
@@ -533,8 +532,8 @@ function PricingCalculatorView({ lang, onLangChange }: { lang: Lang; onLangChang
                         </div>
                     </div>
 
-                    <div className="mt-5 rounded-3xl border border-[color:var(--color-border)] bg-background p-6 md:p-7">
-                        <h2 className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-[color:var(--color-primary-text)]">
+                    <div className="mt-5 rounded-[28px] border border-[color:var(--color-border)] bg-background p-6 md:p-7">
+                        <h2 className="mb-1 font-heading text-xl font-bold tracking-[-0.02em]">
                             {t.breakdownTitle}
                         </h2>
                         <p className="mb-5 text-sm text-muted">{t.breakdownSub}</p>
@@ -579,7 +578,7 @@ function PricingCalculatorView({ lang, onLangChange }: { lang: Lang; onLangChang
                         )}
 
                         <div className="mt-5 rounded-2xl border border-[#f6c7c9] bg-[#ff3131]/6 p-5 text-sm leading-relaxed text-[#5c1417]">
-                            <div className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-[color:var(--color-primary-text)]">
+                            <div className="mb-2 text-base font-semibold text-foreground">
                                 {t.summaryTitle}
                             </div>
                             {summaryBody(lang, fmt(result.baseCost), fmt(result.sp), fmt(result.maxCpr))}

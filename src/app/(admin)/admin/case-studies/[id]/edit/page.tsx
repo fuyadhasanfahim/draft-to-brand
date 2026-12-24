@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/dal";
-import { getBlogById } from "@/lib/blog-service";
-import { BlogForm } from "@/components/admin/blog-form";
+import { getCaseStudyById } from "@/lib/case-study-service";
+import { CaseStudyForm } from "@/components/admin/case-study-form";
 
 export const metadata: Metadata = {
-  title: "Edit post",
+  title: "Edit case study",
   robots: { index: false, follow: false },
 };
 
-export default async function EditBlogPage({
+export default async function EditCaseStudyPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const admin = await requireAdmin();
+  await requireAdmin();
   const { id } = await params;
-  const blog = await getBlogById(id);
-  if (!blog) notFound();
+  const caseStudy = await getCaseStudyById(id);
+  if (!caseStudy) notFound();
 
-  return <BlogForm mode="edit" defaultAuthor={admin.name} blog={blog} />;
+  return <CaseStudyForm mode="edit" caseStudy={caseStudy} />;
 }

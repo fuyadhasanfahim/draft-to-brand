@@ -21,8 +21,12 @@ export const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Free Tools", href: "/tools" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+];
+
+/** Shown under "Resources" in the navbar. The free tools come from lib/tools. */
+export const resourceLinks = [
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Free Tools", href: "/tools" },
 ];

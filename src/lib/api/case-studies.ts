@@ -1,18 +1,18 @@
 import type {
-    BlogDTO,
-    BlogStatus,
-    CreateBlogInput,
-    UpdateBlogInput,
-} from '@/lib/blog-schema';
+    CaseStudyDTO,
+    CaseStudyStatus,
+    CreateCaseStudyInput,
+    UpdateCaseStudyInput,
+} from '@/lib/case-study-schema';
 
-export type { BlogDTO };
+export type { CaseStudyDTO };
 
-/** react-query cache keys for blog data. */
-export const blogKeys = {
-    all: ['blogs'] as const,
-    list: (status?: BlogStatus | 'all') =>
-        ['blogs', 'list', status ?? 'all'] as const,
-    detail: (id: string) => ['blogs', 'detail', id] as const,
+/** react-query cache keys for case study data. */
+export const caseStudyKeys = {
+    all: ['case-studies'] as const,
+    list: (status?: CaseStudyStatus | 'all') =>
+        ['case-studies', 'list', status ?? 'all'] as const,
+    detail: (id: string) => ['case-studies', 'detail', id] as const,
 };
 
 async function parse<T>(res: Response): Promise<T> {
@@ -26,51 +26,51 @@ async function parse<T>(res: Response): Promise<T> {
     return data;
 }
 
-export async function fetchBlogs(
-    status?: BlogStatus | 'all',
-): Promise<BlogDTO[]> {
+export async function fetchCaseStudies(
+    status?: CaseStudyStatus | 'all',
+): Promise<CaseStudyDTO[]> {
     const query = status && status !== 'all' ? `?status=${status}` : '';
-    const data = await parse<{ blogs: BlogDTO[] }>(
-        await fetch(`/api/blogs${query}`, { cache: 'no-store' }),
+    const data = await parse<{ caseStudies: CaseStudyDTO[] }>(
+        await fetch(`/api/case-studies${query}`, { cache: 'no-store' }),
     );
-    return data.blogs;
+    return data.caseStudies;
 }
 
-export async function fetchBlog(id: string): Promise<BlogDTO> {
-    const data = await parse<{ blog: BlogDTO }>(
-        await fetch(`/api/blogs/${id}`, { cache: 'no-store' }),
+export async function fetchCaseStudy(id: string): Promise<CaseStudyDTO> {
+    const data = await parse<{ caseStudy: CaseStudyDTO }>(
+        await fetch(`/api/case-studies/${id}`, { cache: 'no-store' }),
     );
-    return data.blog;
+    return data.caseStudy;
 }
 
-export async function createBlog(input: CreateBlogInput): Promise<BlogDTO> {
-    const data = await parse<{ blog: BlogDTO }>(
-        await fetch('/api/blogs', {
+export async function createCaseStudy(input: CreateCaseStudyInput): Promise<CaseStudyDTO> {
+    const data = await parse<{ caseStudy: CaseStudyDTO }>(
+        await fetch('/api/case-studies', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(input),
         }),
     );
-    return data.blog;
+    return data.caseStudy;
 }
 
-export async function updateBlog(
+export async function updateCaseStudy(
     id: string,
-    input: UpdateBlogInput,
-): Promise<BlogDTO> {
-    const data = await parse<{ blog: BlogDTO }>(
-        await fetch(`/api/blogs/${id}`, {
+    input: UpdateCaseStudyInput,
+): Promise<CaseStudyDTO> {
+    const data = await parse<{ caseStudy: CaseStudyDTO }>(
+        await fetch(`/api/case-studies/${id}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(input),
         }),
     );
-    return data.blog;
+    return data.caseStudy;
 }
 
-export async function deleteBlog(id: string): Promise<void> {
+export async function deleteCaseStudy(id: string): Promise<void> {
     await parse<{ ok: true }>(
-        await fetch(`/api/blogs/${id}`, { method: 'DELETE' }),
+        await fetch(`/api/case-studies/${id}`, { method: 'DELETE' }),
     );
 }
 

@@ -1,75 +1,54 @@
 import Link from "next/link";
+import { IconCheck } from "@tabler/icons-react";
 import { pricing } from "@/lib/data";
-import { IconCheck, IconArrowUpRight } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 export function PricingCards() {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-      {pricing.map((p) => (
+    <div className="grid items-start gap-5 lg:grid-cols-3">
+      {pricing.map((p, i) => (
         <div
           key={p.name}
           className={cn(
-            "relative flex flex-col rounded-3xl p-8 md:p-10",
+            "flex h-full flex-col rounded-[28px] p-7 md:p-9",
             p.recommended
-              ? "bg-[#282a2a] text-white shadow-[0_30px_80px_-20px_rgba(40,42,42,0.4)]"
-              : "glass-card text-foreground",
+              ? "bg-dark bg-[radial-gradient(26rem_20rem_at_100%_0%,rgba(255,49,49,0.45),transparent_70%)] text-white shadow-[0_0_0_2px_#ff3131,0_0_50px_rgba(255,49,49,0.45),0_40px_100px_-30px_rgba(255,49,49,0.6)] max-lg:order-first lg:-mt-8 lg:h-[calc(100%+4rem)] lg:pt-[4.25rem]"
+              : "bg-white shadow-[0_30px_70px_-40px_rgba(24,25,25,0.5)]",
+            // The first plan is still a sketch
+            i === 0
+              ? "border-2 border-dashed border-foreground/30"
+              : !p.recommended && "border-2 border-foreground/80",
           )}
         >
-          {p.recommended && (
-            <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#ff3131] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white">
-              <span className="grid h-1.5 w-1.5 rounded-full bg-white" />
-              Recommended
-            </span>
-          )}
-          <div className="flex items-center justify-between">
-            <span
-              className={cn(
-                "text-xs uppercase tracking-[0.18em]",
-                p.recommended ? "text-white/60" : "text-muted",
-              )}
-            >
-              {p.name}
-            </span>
-          </div>
-          <div className="mt-6 flex items-baseline gap-2">
-            <span className="text-display text-4xl font-medium md:text-6xl">
+          <h2 className="font-heading text-3xl font-bold tracking-[-0.03em]">
+            {p.name}
+          </h2>
+          <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="font-heading text-5xl leading-none font-extrabold tracking-[-0.05em] tabular-nums md:text-6xl lg:text-5xl xl:text-6xl">
               {p.price}
             </span>
-            <span
-              className={cn(
-                "text-sm",
-                p.recommended ? "text-white/60" : "text-muted",
-              )}
-            >
+            <span className={p.recommended ? "text-white/70" : "text-muted"}>
               {p.cadence}
             </span>
-          </div>
+          </p>
           <p
             className={cn(
-              "mt-5 text-[15px] leading-relaxed",
+              "mt-5 text-base leading-7",
               p.recommended ? "text-white/80" : "text-muted",
             )}
           >
             {p.description}
           </p>
 
-          <ul className="mt-8 flex flex-col gap-3 border-t border-current/10 pt-8">
+          <ul className="mt-7 mb-10 flex flex-col gap-3.5 border-t border-current/15 pt-7">
             {p.features.map((f) => (
-              <li
-                key={f}
-                className="flex items-start gap-3 text-[15px]"
-              >
-                <span
-                  className={cn(
-                    "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full",
-                    p.recommended
-                      ? "bg-[#ff3131] text-white"
-                      : "bg-[#ff3131]/10 text-[#ff3131]",
-                  )}
-                >
-                  <IconCheck size={12} stroke={3} />
-                </span>
+              <li key={f} className="flex gap-3 text-base leading-6">
+                <IconCheck
+                  aria-hidden
+                  size={20}
+                  stroke={2.5}
+                  className="mt-0.5 shrink-0 text-primary"
+                />
                 {f}
               </li>
             ))}
@@ -77,15 +56,9 @@ export function PricingCards() {
 
           <Link
             href="/contact"
-            className={cn(
-              "mt-10 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[14px] font-medium transition-all",
-              p.recommended
-                ? "bg-[#ff3131] text-white hover:-translate-y-0.5"
-                : "bg-[#282a2a] text-white hover:-translate-y-0.5",
-            )}
+            className={cn("mt-auto", p.recommended ? "btn-accent" : "btn-primary")}
           >
             {p.cta}
-            <IconArrowUpRight size={16} />
           </Link>
         </div>
       ))}

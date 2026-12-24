@@ -7,7 +7,7 @@ type UIState = {
     closeSidebar: () => void;
     toggleSidebar: () => void;
 
-    /** True while the blog editor has unsaved changes — powers the leave warning. */
+    /** True while the case study editor has unsaved changes, powers the leave warning. */
     editorDirty: boolean;
     setEditorDirty: (dirty: boolean) => void;
 };

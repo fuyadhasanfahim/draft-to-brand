@@ -1,60 +1,83 @@
+import { IconCheck, IconMinus } from "@tabler/icons-react";
 import { compareRows, pricing } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
+function Value({ children }: { children: string }) {
+  if (children === "✓")
+    return (
+      <>
+        <IconCheck aria-hidden size={22} stroke={2.5} className="text-primary" />
+        <span className="sr-only">Included</span>
+      </>
+    );
+  if (children === "-")
+    return (
+      <>
+        <IconMinus aria-hidden size={20} className="opacity-40" />
+        <span className="sr-only">Not included</span>
+      </>
+    );
+  return children;
+}
+
 export function CompareTable() {
   return (
-    <div className="overflow-hidden rounded-3xl border border-[color:var(--color-border)] bg-surface">
-      {/* Horizontal scroll wrapper for narrow screens */}
-      <div className="overflow-x-auto">
-        <div className="min-w-[640px]">
-          <div className="grid grid-cols-4 border-b border-[color:var(--color-border)] bg-white">
-            <div className="p-4 text-xs uppercase tracking-[0.18em] text-muted md:p-6">
-              Compare plans
-            </div>
+    <div className="relative -mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
+      <table className="w-full min-w-[680px] border-separate border-spacing-0 text-left text-base">
+        <thead>
+          <tr>
+            <td className="w-[28%]" />
             {pricing.map((p) => (
-              <div
+              <th
                 key={p.name}
+                scope="col"
                 className={cn(
-                  "p-4 text-center md:p-6",
-                  p.recommended && "bg-[#282a2a] text-white",
+                  "px-5 pt-6 pb-5 font-heading text-2xl font-bold tracking-[-0.025em]",
+                  p.recommended && "rounded-t-[24px] bg-dark text-white",
                 )}
               >
-                <div
+                {p.name}
+                <span
                   className={cn(
-                    "text-[10px] uppercase tracking-[0.18em] md:text-xs",
-                    p.recommended ? "text-white/60" : "text-muted",
+                    "mt-1 block font-sans text-base font-normal tracking-normal",
+                    p.recommended ? "text-white/70" : "text-muted",
                   )}
                 >
-                  {p.name}
-                </div>
-                <div className="text-display mt-1 text-lg font-medium md:text-2xl">
                   {p.price}
-                </div>
-              </div>
+                </span>
+              </th>
             ))}
-          </div>
-          <div className="divide-y divide-[color:var(--color-border)]">
-            {compareRows.map((row) => (
-              <div key={row.label} className="grid grid-cols-4 bg-white">
-                <div className="p-4 text-xs font-medium md:p-5 md:text-sm">
-                  {row.label}
-                </div>
-                {row.values.map((v, i) => (
-                  <div
-                    key={i}
-                    className={cn(
-                      "p-4 text-center text-xs md:p-5 md:text-sm",
-                      i === 1 && "bg-[#fafaf9] font-medium",
-                    )}
-                  >
-                    {v}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+          </tr>
+        </thead>
+        <tbody>
+          {compareRows.map((row, r) => (
+            <tr key={row.label}>
+              <th
+                scope="row"
+                className="border-t border-foreground/12 py-4 pr-5 font-semibold"
+              >
+                {row.label}
+              </th>
+              {row.values.map((v, i) => (
+                <td
+                  key={pricing[i].name}
+                  className={cn(
+                    "border-t px-5 py-4",
+                    pricing[i].recommended
+                      ? "border-white/12 bg-dark text-white"
+                      : "border-foreground/12 text-muted",
+                    pricing[i].recommended &&
+                      r === compareRows.length - 1 &&
+                      "rounded-b-[24px]",
+                  )}
+                >
+                  <Value>{v}</Value>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

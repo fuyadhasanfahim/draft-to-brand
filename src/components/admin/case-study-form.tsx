@@ -2,23 +2,34 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useForm, useWatch, Controller } from "react-hook-form";
+import { useForm, useWatch, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { IconArrowLeft } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconLoader2,
+  IconPhotoPlus,
+  IconPlus,
+  IconTrash,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { cn, slugify } from "@/lib/utils";
 import { useUIStore } from "@/lib/stores/ui-store";
-import { blogFormSchema, type BlogFormValues } from "@/lib/blog-schema";
-import { AD_INSERT_OPTIONS } from "@/lib/ad-config";
 import {
-  blogKeys,
-  createBlog,
-  updateBlog,
-  type BlogDTO,
-} from "@/lib/api/blogs";
+  caseStudyFormSchema,
+  MAX_METRICS,
+  type CaseStudyFormValues,
+} from "@/lib/case-study-schema";
+import {
+  caseStudyKeys,
+  createCaseStudy,
+  updateCaseStudy,
+  uploadImage,
+  type CaseStudyDTO,
+} from "@/lib/api/case-studies";
 import { ImageDropzone } from "./image-dropzone";
+import { MarkdownImport } from "./markdown-import";
 import { PageHeader } from "./page-header";
 
 const inputClass =
@@ -54,45 +65,128 @@ function Field({
 
 type SubmitTarget = "draft" | "published" | "keep";
 
-export function BlogForm({
+const fieldNames: Record<keyof CaseStudyFormValues, string> = {
+  title: "title",
+  slug: "slug",
+  client: "client",
+  industry: "industry",
+  year: "year",
+  summary: "summary",
+  coverImage: "cover image",
+  metrics: "key numbers",
+  content: "content",
+  seoTitle: "SEO title",
+  seoDescription: "SEO description",
+};
+
+const noDetails: Partial<CaseStudyFormValues> = {
+  title: "",
+  slug: "",
+  client: "",
+  industry: "",
+  year: "",
+  summary: "",
+  metrics: [],
+  seoTitle: "",
+  seoDescription: "",
+};
+
+// Images the site's security policy will not load
+const outsideImage = /!\[[^\]]*\]\((?!https:\/\/res\.cloudinary\.com\/)[^)]+\)/g;
+
+export function CaseStudyForm({
   mode,
-  defaultAuthor,
-  blog,
+  caseStudy,
 }: {
   mode: "create" | "edit";
-  defaultAuthor: string;
-  blog?: BlogDTO;
+  caseStudy?: CaseStudyDTO;
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const setEditorDirty = useUIStore((s) => s.setEditorDirty);
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
+  const [uploading, setUploading] = useState(false);
 
   const {
     register,
     handleSubmit,
     control,
+    getValues,
     setValue,
     setError,
     formState: { errors, isDirty },
-  } = useForm<BlogFormValues>({
-    resolver: zodResolver(blogFormSchema),
+  } = useForm<CaseStudyFormValues>({
+    resolver: zodResolver(caseStudyFormSchema),
     defaultValues: {
-      title: blog?.title ?? "",
-      slug: blog?.slug ?? "",
-      excerpt: blog?.excerpt ?? "",
-      coverImage: blog?.coverImage ?? "",
-      content: blog?.content ?? "",
-      publishedBy: blog?.publishedBy || defaultAuthor,
-      seoTitle: blog?.seoTitle ?? "",
-      seoDescription: blog?.seoDescription ?? "",
+      title: caseStudy?.title ?? "",
+      slug: caseStudy?.slug ?? "",
+      client: caseStudy?.client ?? "",
+      industry: caseStudy?.industry ?? "",
+      year: caseStudy?.year ?? "",
+      summary: caseStudy?.summary ?? "",
+      coverImage: caseStudy?.coverImage ?? "",
+      metrics: caseStudy?.metrics ?? [],
+      content: caseStudy?.content ?? "",
+      seoTitle: caseStudy?.seoTitle ?? "",
+      seoDescription: caseStudy?.seoDescription ?? "",
     },
   });
+  const metrics = useFieldArray({ control, name: "metrics" });
 
   const [pendingTarget, setPendingTarget] = useState<SubmitTarget | null>(null);
 
-  // Insert an ad marker at the caret in the content textarea, on its own line,
-  // without the textarea jumping to the top (setting .value resets scrollTop).
+  const fillFromFile = (found: Partial<CaseStudyFormValues>) => {
+    const { coverImage } = found;
+    // A cover on another host cannot be shown, so it stays for the upload box
+    const badCover =
+      !!coverImage &&
+      !caseStudyFormSchema.shape.coverImage.safeParse(coverImage).success;
+    // A title in Bangla leaves nothing for the web address, so use the client
+    const slug =
+      slugify(found.slug ?? "") ||
+      (slugify(found.title ?? "") ? "" : slugify(found.client ?? ""));
+    const values: Partial<CaseStudyFormValues> = {
+      ...found,
+      ...(slug && { slug }),
+      ...(found.metrics && { metrics: found.metrics.slice(0, MAX_METRICS) }),
+    };
+    if (badCover) delete values.coverImage;
+
+    const names = Object.keys(values) as (keyof CaseStudyFormValues)[];
+    if (names.length === 0) {
+      toast.error("That file is empty.");
+      return;
+    }
+    const replacing = getValues("content").trim() !== "";
+    if (
+      replacing &&
+      !window.confirm("Replace what is in the form with this file?")
+    ) {
+      return;
+    }
+    // A second file must not keep details from the first
+    if (replacing && mode === "create") {
+      for (const name of Object.keys(noDetails) as (keyof CaseStudyFormValues)[]) {
+        setValue(name, noDetails[name]!);
+      }
+    }
+
+    if (mode === "create") setSlugTouched(!!slug);
+    for (const name of names) {
+      setValue(name, values[name]!, { shouldDirty: true, shouldValidate: true });
+    }
+    toast.success(`Filled: ${names.map((n) => fieldNames[n]).join(", ")}`, {
+      duration: 6000,
+    });
+    if (badCover) {
+      toast.error("The cover in the file is not on Cloudinary. Upload it below.", {
+        duration: 8000,
+      });
+    }
+  };
+
+  // Insert text at the caret in the content textarea, on its own line, without
+  // the textarea jumping to the top (setting .value resets scrollTop).
   const contentRef = useRef<HTMLTextAreaElement | null>(null);
   const insertToken = (token: string) => {
     const el = contentRef.current;
@@ -136,6 +230,21 @@ export function BlogForm({
     });
   };
 
+  const addImage = async (file: File) => {
+    setUploading(true);
+    try {
+      const url = await uploadImage(file);
+      insertToken(`![${file.name.replace(/\.[^.]+$/, "")}](${url})`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const contentValue = useWatch({ control, name: "content" });
+  const outsideImages = contentValue.match(outsideImage)?.length ?? 0;
+
   // Keep the slug in sync with the title until the user edits it themselves.
   const titleValue = useWatch({ control, name: "title" });
   useEffect(() => {
@@ -166,22 +275,22 @@ export function BlogForm({
       values,
       target,
     }: {
-      values: BlogFormValues;
+      values: CaseStudyFormValues;
       target: SubmitTarget;
     }) => {
       if (mode === "create") {
-        return createBlog({
+        return createCaseStudy({
           ...values,
           status: target === "published" ? "published" : "draft",
         });
       }
-      return updateBlog(blog!.id, {
+      return updateCaseStudy(caseStudy!.id, {
         ...values,
         ...(target === "keep" ? {} : { status: target }),
       });
     },
     onSuccess: (_saved, { target }) => {
-      queryClient.invalidateQueries({ queryKey: blogKeys.all });
+      queryClient.invalidateQueries({ queryKey: caseStudyKeys.all });
       setEditorDirty(false);
       toast.success(
         target === "published"
@@ -190,7 +299,7 @@ export function BlogForm({
             ? "Moved to draft"
             : "Saved",
       );
-      router.push("/admin/blogs");
+      router.push("/admin/case-studies");
     },
     onError: (error: unknown) => {
       const message =
@@ -211,18 +320,17 @@ export function BlogForm({
     });
 
   const busy = mutation.isPending;
-  const isPublished = blog?.status === "published";
+  const isPublished = caseStudy?.status === "published";
 
   return (
     <form className="flex flex-col gap-8 pb-24">
       <PageHeader
-        eyebrow={mode === "create" ? "New" : "Edit"}
-        title={mode === "create" ? "New post" : "Edit post"}
+        title={mode === "create" ? "New case study" : "Edit case study"}
         actions={
           <Link
-            href="/admin/blogs"
-            aria-label="Back to all posts"
-            title="Back to all posts"
+            href="/admin/case-studies"
+            aria-label="Back to all case studies"
+            title="Back to all case studies"
             className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
           >
             <IconArrowLeft size={15} stroke={2} />
@@ -230,6 +338,8 @@ export function BlogForm({
           </Link>
         }
       />
+
+      <MarkdownImport onImport={fillFromFile} />
 
       <div className="glass-card flex flex-col gap-5 rounded-3xl p-6">
         <Field label="Title" htmlFor="title" error={errors.title?.message}>
@@ -244,7 +354,7 @@ export function BlogForm({
         <Field
           label="Slug"
           htmlFor="slug"
-          hint="The URL path — /blog/your-slug"
+          hint="The page address: /case-studies/your-slug"
           error={errors.slug?.message}
         >
           <input
@@ -256,32 +366,94 @@ export function BlogForm({
           />
         </Field>
 
+        <div className="grid gap-5 sm:grid-cols-3">
+          <Field label="Client" htmlFor="client" error={errors.client?.message}>
+            <input
+              id="client"
+              {...register("client")}
+              className={cn(inputClass, errors.client && "border-primary/50")}
+            />
+          </Field>
+          <Field
+            label="Industry"
+            htmlFor="industry"
+            error={errors.industry?.message}
+          >
+            <input id="industry" {...register("industry")} className={inputClass} />
+          </Field>
+          <Field label="Year" htmlFor="year" error={errors.year?.message}>
+            <input id="year" {...register("year")} className={inputClass} />
+          </Field>
+        </div>
+
         <Field
-          label="Excerpt"
-          htmlFor="excerpt"
-          hint="Short summary for cards and search results."
-          error={errors.excerpt?.message}
+          label="Summary"
+          htmlFor="summary"
+          hint="Two sentences for the card, the top of the page and search results."
+          error={errors.summary?.message}
         >
           <textarea
-            id="excerpt"
+            id="summary"
             rows={2}
-            {...register("excerpt")}
+            {...register("summary")}
             className={cn(inputClass, "resize-y")}
           />
         </Field>
+      </div>
 
-        <Field
-          label="Author"
-          htmlFor="publishedBy"
-          hint="Byline shown on the published post."
-          error={errors.publishedBy?.message}
-        >
-          <input
-            id="publishedBy"
-            {...register("publishedBy")}
-            className={inputClass}
-          />
-        </Field>
+      <div className="glass-card flex flex-col gap-3 rounded-3xl p-6">
+        <div>
+          <span className="text-sm font-medium">Key numbers</span>
+          <p className="mt-0.5 text-xs text-muted">
+            Up to {MAX_METRICS}. The first one is shown the largest.
+          </p>
+        </div>
+        {metrics.fields.map((field, i) => {
+          const error =
+            errors.metrics?.[i]?.value?.message ??
+            errors.metrics?.[i]?.label?.message;
+          return (
+            <div key={field.id}>
+              <div className="flex gap-2">
+                <input
+                  {...register(`metrics.${i}.value`)}
+                  aria-label={`Number ${i + 1}`}
+                  placeholder="+140%"
+                  className={cn(inputClass, "w-32 shrink-0 font-semibold")}
+                />
+                <input
+                  {...register(`metrics.${i}.label`)}
+                  aria-label={`What number ${i + 1} measures`}
+                  placeholder="Page engagement"
+                  className={inputClass}
+                />
+                <button
+                  type="button"
+                  onClick={() => metrics.remove(i)}
+                  aria-label={`Remove number ${i + 1}`}
+                  className="shrink-0 rounded-lg px-2 text-muted transition-colors hover:bg-primary/10 hover:text-[color:var(--color-primary-text)]"
+                >
+                  <IconTrash size={16} stroke={2} />
+                </button>
+              </div>
+              {error && (
+                <p className="mt-1 text-xs text-[color:var(--color-primary-text)]">
+                  {error}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        {metrics.fields.length < MAX_METRICS && (
+          <button
+            type="button"
+            onClick={() => metrics.append({ value: "", label: "" })}
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-border px-3 py-1.5 text-sm text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
+          >
+            <IconPlus size={15} stroke={2} />
+            Add a number
+          </button>
+        )}
       </div>
 
       <div className="glass-card flex flex-col gap-2 rounded-3xl p-6">
@@ -296,28 +468,39 @@ export function BlogForm({
       </div>
 
       <div className="glass-card flex flex-col gap-3 rounded-3xl p-6">
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">Content</span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs text-muted">Insert ad at cursor:</span>
-            {AD_INSERT_OPTIONS.map((opt) => (
-              <button
-                key={opt.token}
-                type="button"
-                onClick={() => insertToken(opt.token)}
-                title={opt.hint}
-                aria-label={`Insert ${opt.label} ad marker at the cursor`}
-                className="rounded-lg border border-border px-2 py-1 text-xs text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
-              >
-                {opt.label}
-              </button>
-            ))}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <label htmlFor="content" className="text-sm font-medium">
+              Content
+            </label>
+            <p className="mt-0.5 text-xs text-muted">
+              Markdown. Start each part with ## and a heading.
+            </p>
           </div>
-          <p className="text-xs text-muted">
-            Markdown. Each button drops a marker like{" "}
-            <code className="font-mono">[[ad:adsterra:300x250]]</code> on its own
-            line — that spot renders the ad on the live post.
-          </p>
+          <label
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm text-muted transition-colors focus-within:outline-2 focus-within:outline-primary hover:bg-foreground/5 hover:text-foreground",
+              uploading && "pointer-events-none opacity-60",
+            )}
+          >
+            {uploading ? (
+              <IconLoader2 size={15} className="animate-spin" />
+            ) : (
+              <IconPhotoPlus size={15} stroke={2} />
+            )}
+            {uploading ? "Uploading" : "Add image"}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+              className="sr-only"
+              disabled={uploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) addImage(file);
+              }}
+            />
+          </label>
         </div>
 
         {(() => {
@@ -339,6 +522,12 @@ export function BlogForm({
             />
           );
         })()}
+        {outsideImages > 0 && (
+          <p className="text-xs text-[color:var(--color-primary-text)]">
+            {outsideImages === 1 ? "1 image is" : `${outsideImages} images are`}{" "}
+            linked from another site and will not show. Replace with Add image.
+          </p>
+        )}
         {errors.content && (
           <p className="text-xs text-[color:var(--color-primary-text)]">
             {errors.content.message}
@@ -354,7 +543,7 @@ export function BlogForm({
           <Field
             label="SEO title"
             htmlFor="seoTitle"
-            hint="Defaults to the post title."
+            hint="Defaults to the title."
             error={errors.seoTitle?.message}
           >
             <input id="seoTitle" {...register("seoTitle")} className={inputClass} />
@@ -362,7 +551,7 @@ export function BlogForm({
           <Field
             label="SEO description"
             htmlFor="seoDescription"
-            hint="Defaults to the excerpt."
+            hint="Defaults to the summary."
             error={errors.seoDescription?.message}
           >
             <textarea
@@ -387,24 +576,24 @@ export function BlogForm({
                   type="button"
                   disabled={busy}
                   onClick={submit("draft")}
-                  aria-label="Save as a draft (not shown on the blog)"
-                  title="Save as a draft (not shown on the blog)"
+                  aria-label="Save as a draft (not shown on the site)"
+                  title="Save as a draft (not shown on the site)"
                   className="btn-secondary px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {busy && pendingTarget === "draft"
-                    ? "Saving…"
+                    ? "Saving"
                     : "Save draft"}
                 </button>
                 <button
                   type="button"
                   disabled={busy}
                   onClick={submit("published")}
-                  aria-label="Publish now — make this post live on the blog"
-                  title="Publish now — make this post live on the blog"
+                  aria-label="Publish now and show it on the site"
+                  title="Publish now and show it on the site"
                   className="btn-primary px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {busy && pendingTarget === "published"
-                    ? "Publishing…"
+                    ? "Publishing"
                     : "Publish"}
                 </button>
               </>
@@ -416,18 +605,18 @@ export function BlogForm({
                   onClick={submit(isPublished ? "draft" : "published")}
                   aria-label={
                     isPublished
-                      ? "Unpublish — hide this post from the blog"
-                      : "Publish now — make this post live on the blog"
+                      ? "Unpublish and hide it from the site"
+                      : "Publish now and show it on the site"
                   }
                   title={
                     isPublished
-                      ? "Unpublish — hide this post from the blog"
-                      : "Publish now — make this post live on the blog"
+                      ? "Unpublish and hide it from the site"
+                      : "Publish now and show it on the site"
                   }
                   className="btn-secondary px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {busy && pendingTarget !== "keep"
-                    ? "Working…"
+                    ? "Working"
                     : isPublished
                       ? "Unpublish"
                       : "Publish"}
@@ -441,7 +630,7 @@ export function BlogForm({
                   className="btn-primary px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {busy && pendingTarget === "keep"
-                    ? "Saving…"
+                    ? "Saving"
                     : "Save changes"}
                 </button>
               </>

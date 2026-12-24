@@ -147,7 +147,7 @@ const questionsData: Record<Lang, QuestionData[]> = {
             cat: 'trust',
             text: 'How can a customer contact you directly?',
             options: [
-                { label: 'Phone, address, email — all clearly listed', pts: 2 },
+                { label: 'Phone, address and email are all clearly listed', pts: 2 },
                 { label: 'Just a phone number listed', pts: 1 },
                 { label: 'No direct contact info at all', pts: 0 },
             ],
@@ -284,7 +284,7 @@ const questionsData: Record<Lang, QuestionData[]> = {
             cat: 'trust',
             text: 'কাস্টমার আপনার সাথে সরাসরি কীভাবে যোগাযোগ করতে পারে?',
             options: [
-                { label: 'ফোন, ঠিকানা, ইমেইল — সবই স্পষ্ট করে দেওয়া আছে', pts: 2 },
+                { label: 'ফোন, ঠিকানা, ইমেইল সবই স্পষ্ট করে দেওয়া আছে', pts: 2 },
                 { label: 'শুধু একটা ফোন নাম্বার দেওয়া আছে', pts: 1 },
                 { label: 'সরাসরি কোনো যোগাযোগ তথ্য নাই', pts: 0 },
             ],
@@ -313,12 +313,12 @@ const questionsData: Record<Lang, QuestionData[]> = {
 const generalTips: Record<Lang, string[]> = {
     en: [
         'Review your profile/cover photo at least once a month to make sure it still looks up to date.',
-        'Pick a fixed day and time to post — consistency helps with the algorithm too.',
+        'Pick a fixed day and time to post. Being regular helps with the algorithm too.',
         'Screenshot a good customer review the moment you get it, it will come in handy later.',
     ],
     bn: [
         'প্রোফাইল/কভার ফটো মাসে অন্তত একবার রিভিউ করে দেখুন এখনো আপ-টু-ডেট আছে কিনা।',
-        'একটা নির্দিষ্ট দিন-সময় ঠিক করে নিন পোস্ট করার জন্য — নিয়মিততা এলগরিদমেও ভালো প্রভাব ফেলে।',
+        'পোস্ট করার জন্য একটা নির্দিষ্ট দিন-সময় ঠিক করে নিন। নিয়মিত পোস্ট করলে এলগরিদমেও ভালো প্রভাব পড়ে।',
         'কাস্টমারের একটা ভালো রিভিউ পেলে সাথে সাথে স্ক্রিনশট রেখে দিন, পরে কাজে লাগবে।',
     ],
 };
@@ -388,11 +388,11 @@ const copy = {
             weak: { label: 'Weak brand foundation', sub: 'The basics of your brand need attention right now.' },
             avg: {
                 label: 'Average brand presence',
-                sub: 'The foundation is there — strengthening a few areas will make a big difference.',
+                sub: 'The foundation is there. Strengthening a few areas will make a big difference.',
             },
             strong: {
                 label: 'Strong brand presence',
-                sub: 'Great! Time to scale — focus on ads and conversion now.',
+                sub: 'Great! Time to scale. Focus on ads and conversion now.',
             },
         } as Record<VerdictKey, { label: string; sub: string }>,
         scoreLabel: 'Brand Score',
@@ -401,7 +401,7 @@ const copy = {
         flagsNote: 'The exact causes and fixes differ by business type. Get the details in a consultation below.',
         ctaTitle: 'Want to talk about your results?',
         ctaBody:
-            'Get a free 15-minute consultation from Draft to Brand — learn how to fix what was found and raise your brand score.',
+            'Get a free 15-minute consultation from Draft to Brand and learn how to fix what was found and raise your brand score.',
         waBtn: 'Send Results via WhatsApp',
         restartBtn: 'Retake Audit',
         footer: 'This result gives an initial impression, not a full audit report.',
@@ -437,17 +437,17 @@ const copy = {
             },
             strong: {
                 label: 'শক্তিশালী ব্র্যান্ড প্রেজেন্স',
-                sub: 'দারুণ! এখন স্কেল করার সময় — অ্যাড ও কনভার্শনে ফোকাস করুন।',
+                sub: 'দারুণ! এখন স্কেল করার সময়। অ্যাড ও কনভার্শনে ফোকাস করুন।',
             },
         } as Record<VerdictKey, { label: string; sub: string }>,
         scoreLabel: 'ব্র্যান্ড স্কোর',
         tipsTitle: 'কিছু ছোট টিপস, আজই ট্রাই করতে পারেন:',
         flagsTitle: 'যেখানে বড় গ্যাপ পাওয়া গেছে:',
         flagsNote:
-            'এই সমস্যাগুলোর নির্দিষ্ট কারণ এবং সমাধানের ধাপ আলাদা আলাদা হয় — বিজনেস টাইপ অনুযায়ী। নিচের কনসালটেশনে বিস্তারিত জেনে নিতে পারেন।',
+            'এই সমস্যাগুলোর নির্দিষ্ট কারণ এবং সমাধানের ধাপ বিজনেস টাইপ অনুযায়ী আলাদা হয়। নিচের কনসালটেশনে বিস্তারিত জেনে নিতে পারেন।',
         ctaTitle: 'রেজাল্ট নিয়ে কথা বলতে চান?',
         ctaBody:
-            'Draft to Brand থেকে ফ্রি ১৫ মিনিটের কনসালটেশনে জেনে নিন — কীভাবে চিহ্নিত সমস্যাগুলো ঠিক করে ব্র্যান্ড স্কোর বাড়ানো যায়।',
+            'Draft to Brand থেকে ফ্রি ১৫ মিনিটের কনসালটেশনে জেনে নিন কীভাবে চিহ্নিত সমস্যাগুলো ঠিক করে ব্র্যান্ড স্কোর বাড়ানো যায়।',
         waBtn: 'হোয়াটসঅ্যাপে রেজাল্ট পাঠান',
         restartBtn: 'আবার অডিট করুন',
         footer: 'এই রেজাল্ট একটা প্রাথমিক ধারণা দেয়, সম্পূর্ণ অডিট রিপোর্ট নয়।',
@@ -493,7 +493,7 @@ function verdictKey(pct: number): VerdictKey {
 
 const verdictColor: Record<VerdictKey, string> = {
     weak: 'var(--color-primary)',
-    avg: '#e0a526',
+    avg: '#ff8a3d',
     strong: '#1e7a4c',
 };
 
@@ -527,7 +527,7 @@ function Gauge({ pct }: { pct: number }) {
                 strokeWidth={16}
                 strokeLinecap="round"
             />
-            <text x="110" y="100" textAnchor="middle" className="text-display text-4xl font-medium" fill="var(--color-foreground)">
+            <text x="110" y="100" textAnchor="middle" className="font-heading text-4xl font-bold tracking-[-0.03em]" fill="var(--color-foreground)">
                 {pct}%
             </text>
         </svg>
@@ -536,7 +536,7 @@ function Gauge({ pct }: { pct: number }) {
 
 function Card({ children, className }: { children: React.ReactNode; className?: string }) {
     return (
-        <div className={cn('rounded-3xl border border-[color:var(--color-border)] bg-background p-6 md:p-8', className)}>
+        <div className={cn('rounded-[28px] border border-[color:var(--color-border)] bg-background p-6 md:p-8', className)}>
             {children}
         </div>
     );
@@ -749,10 +749,10 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                         </div>
                     </div>
 
-                    <div className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[color:var(--color-primary-text)]">
+                    <div className="mb-2 font-heading text-xl font-bold tracking-[-0.02em]">
                         {catNames[lang][questions[current].cat]}
                     </div>
-                    <p className="text-display mb-6 text-xl font-medium leading-snug md:text-2xl">
+                    <p className="font-heading mb-6 text-xl font-bold tracking-[-0.03em] leading-snug md:text-2xl">
                         {questions[current].text}
                     </p>
 
@@ -791,7 +791,7 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                             onClick={goBack}
                             className={cn('btn-ghost', current === 0 && 'invisible')}
                         >
-                            ← {t.backBtn}
+                            {t.backBtn}
                         </button>
                         <button
                             type="button"
@@ -810,12 +810,11 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                 <div className="flex flex-col gap-5">
                     <Card>
                         <Gauge pct={result.pct} />
-                        <div className="mb-1 text-center text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                        <div className="mb-1 text-center text-base text-muted">
                             {t.scoreLabel}
                         </div>
                         <h3
-                            className="text-display mt-4 text-center text-2xl font-medium"
-                            style={{ color: verdictColor[verdictKey(result.pct)] }}
+                            className="font-heading mt-4 text-center text-2xl font-bold tracking-[-0.03em]"
                         >
                             {t.verdict[verdictKey(result.pct)].label}
                         </h3>
@@ -840,12 +839,12 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                             ))}
                         </div>
 
-                        <div className="mt-8 rounded-2xl border-l-4 border-[#1e7a4c] bg-[color:var(--color-surface)] p-5">
-                            <h4 className="text-display mb-2.5 text-base font-medium">{t.tipsTitle}</h4>
+                        <div className="mt-8 rounded-2xl bg-paper p-5">
+                            <h4 className="font-heading mb-2.5 text-base font-bold tracking-[-0.03em]">{t.tipsTitle}</h4>
                             <ul className="flex flex-col gap-2">
                                 {generalTips[lang].map((tip) => (
                                     <li key={tip} className="flex gap-2 text-sm leading-relaxed text-muted">
-                                        <IconCheck size={16} className="mt-0.5 shrink-0 text-[#1e7a4c]" />
+                                        <IconCheck size={16} className="mt-0.5 shrink-0 text-primary" />
                                         {tip}
                                     </li>
                                 ))}
@@ -853,8 +852,8 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                         </div>
 
                         {result.weakest.length > 0 && (
-                            <div className="mt-4 rounded-2xl border-l-4 border-[#ff3131] bg-[#ff3131]/6 p-5">
-                                <h4 className="text-display mb-3 text-base font-medium text-[color:var(--color-primary-text)]">
+                            <div className="mt-4 rounded-2xl bg-[#ff3131]/6 p-5">
+                                <h4 className="font-heading mb-3 text-base font-bold tracking-[-0.03em] text-[color:var(--color-primary-text)]">
                                     {t.flagsTitle}
                                 </h4>
                                 <div className="flex flex-col gap-3">
@@ -862,7 +861,7 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                                         const info = flagInsights[lang][w.cat];
                                         return (
                                             <p key={w.cat} className="text-sm leading-relaxed text-foreground">
-                                                <b className="text-[color:var(--color-primary-text)]">{info.title}</b> — {info.text}
+                                                <b className="text-[color:var(--color-primary-text)]">{info.title}</b>: {info.text}
                                             </p>
                                         );
                                     })}
@@ -872,8 +871,8 @@ function BrandAuditChecklistView({ lang, onLangChange }: { lang: Lang; onLangCha
                         )}
                     </Card>
 
-                    <div className="rounded-3xl bg-[color:var(--color-dark)] p-7 text-center text-white md:p-10">
-                        <h3 className="text-display text-xl font-medium md:text-2xl">{t.ctaTitle}</h3>
+                    <div className="rounded-[28px] bg-[color:var(--color-dark)] p-7 text-center text-white md:p-10">
+                        <h3 className="font-heading text-xl font-bold tracking-[-0.03em] md:text-2xl">{t.ctaTitle}</h3>
                         <p className="mx-auto mt-2 max-w-sm text-sm text-white/70">{t.ctaBody}</p>
                         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                             <a

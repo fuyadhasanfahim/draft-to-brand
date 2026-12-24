@@ -1,5 +1,4 @@
 import {
-    IconBrandGoogle,
     IconBrandMeta,
     IconChartBar,
     IconCode,
@@ -32,7 +31,7 @@ export const services: Service[] = [
         slug: "web-design",
         title: "Website Design & Development",
         summary:
-            "Editorial-grade websites and Next.js builds engineered to load fast, convert visitors, and outperform the template-built sites your competitors are still running.",
+            "Fast websites and online shops, planned around the one thing you want a visitor to do.",
         icon: IconCode,
         capabilities: [
             "Next.js Development",
@@ -49,7 +48,7 @@ export const services: Service[] = [
         slug: "brand-identity",
         title: "Brand Identity & Strategy",
         summary:
-            "We build the strategic foundation before a single pixel is designed: positioning that holds up under competitive scrutiny, naming cleared for cultural and legal fit, and visual systems built to outlast trend cycles, not chase them.",
+            "We settle who you are for, what you are called and how you look, so every post, ad and page after that has something to stand on.",
         icon: IconSparkles,
         capabilities: [
             "Positioning & Naming",
@@ -64,7 +63,7 @@ export const services: Service[] = [
         slug: "social-media",
         title: "Social Media Marketing",
         summary:
-            "Editorial-grade strategy and channel-native production that builds an owned community, not one that evaporates the day you stop boosting posts.",
+            "A month of posts planned ahead and made for each platform, with someone answering your customers.",
         icon: IconShare,
         capabilities: [
             "Channel Strategy",
@@ -79,7 +78,7 @@ export const services: Service[] = [
         slug: "content-marketing",
         title: "Content Marketing",
         summary:
-            "Long-form and short-form content engineered around how your audience actually searches, scrolls, and decides. Built to rank and convert, not just fill a calendar.",
+            "Articles, captions and video scripts written around the questions your customers already ask.",
         icon: IconCursorText,
         capabilities: [
             "Editorial Strategy",
@@ -94,7 +93,7 @@ export const services: Service[] = [
         slug: "seo",
         title: "Search Engine Optimization",
         summary:
-            "Technical fixes, programmatic content, and link strategy built to compound month over month, not a one-time audit that goes stale the day we deliver it.",
+            "We fix what stops search engines from reading your site, then build the pages and links that help you rank, month after month.",
         icon: IconSearch,
         capabilities: [
             "Technical SEO",
@@ -106,25 +105,10 @@ export const services: Service[] = [
         ],
     },
     {
-        slug: "google-ads",
-        title: "Google Ads",
-        summary:
-            "Search, Performance Max, and YouTube campaigns structured around cost-per-acquisition, not impressions that look good in a screenshot and mean nothing on the P&L.",
-        icon: IconBrandGoogle,
-        capabilities: [
-            "Search Campaigns",
-            "Performance Max",
-            "YouTube Ads",
-            "Conversion Tracking",
-            "Bid Strategy Management",
-            "Budget Pacing Reports",
-        ],
-    },
-    {
         slug: "meta-ads",
         title: "Meta Ads",
         summary:
-            "Creative-led Meta advertising with structured testing frameworks and UGC pipelines built to scale past one lucky winning ad.",
+            "Facebook and Instagram campaigns. We test several ads at once, move your budget to the one that sells, and tell you every week what it did.",
         icon: IconBrandMeta,
         capabilities: [
             "Creative Strategy",
@@ -139,7 +123,7 @@ export const services: Service[] = [
         slug: "automation",
         title: "Marketing Automation",
         summary:
-            "Lifecycle systems across email, SMS, and CRM that turn a one-time buyer into repeat revenue, running quietly in the background instead of relying on manual follow-up.",
+            "Email, SMS and CRM flows that follow up with every customer for you, so a first order has a better chance of a second.",
         icon: IconRocket,
         capabilities: [
             "Lifecycle Email",
@@ -154,7 +138,7 @@ export const services: Service[] = [
         slug: "lead-gen",
         title: "Lead Generation",
         summary:
-            "Outbound, inbound, and partnership pipelines engineered to fill your calendar with qualified meetings, not warm leads that ghost after one email.",
+            "We find the right people, reach out and sort the serious ones from the rest, so your calendar fills with meetings worth taking.",
         icon: IconChartBar,
         capabilities: [
             "Outbound Prospecting",
@@ -169,7 +153,7 @@ export const services: Service[] = [
         slug: "cro",
         title: "Conversion Optimization",
         summary:
-            "Structured experimentation and behavioral research that lift conversion at every step of the funnel, decisions backed by data, not internal opinion.",
+            "We find where visitors drop off, test a fix, and keep the version that sells more.",
         icon: IconPaint,
         capabilities: [
             "A/B Testing",
@@ -237,27 +221,6 @@ export const caseStudies: CaseStudy[] = [
             { label: "Monthly Appointment Inquiries", value: "45+" },
             { label: "Post Engagement Rate", value: "6.8%" },
             { label: "Meta Ad CTR", value: "3.1%" },
-        ],
-        accent: "#282a2a",
-    },
-    {
-        slug: "personal-brand-template",
-        client: "[Client Name]",
-        industry: "Personal Branding / Thought Leadership",
-        year: "2026",
-        title: "Building a recognizable personal brand from a founder's existing expertise.",
-        image: "https://res.cloudinary.com/dqfvrpai8/image/upload/v1784299841/Screenshot_2026-07-17_204350_kpijro.png",
-        summary:
-            "We turned [Client Name]'s real-world expertise into a consistent personal brand presence, content that built trust before a single sales conversation happened.",
-        challenge:
-            "[Client Name] had deep expertise and credibility offline but no structured way to show it online: inconsistent posting, no clear point of view, and no system to turn visibility into inbound opportunities.",
-        strategy:
-            "We defined a core content pillar structure (expertise, behind-the-scenes, opinion), built a posting calendar across LinkedIn and Facebook, and wrote in a consistent first-person voice designed to start conversations, not just collect likes.",
-        result: "[Describe the real outcome here, e.g. inbound DMs, speaking invites, client inquiries, once the engagement has run long enough to measure.]",
-        metrics: [
-            { label: "Content Pillars Defined", value: "3" },
-            { label: "Posting Consistency", value: "10" },
-            { label: "Inbound Inquiries", value: "4" },
         ],
         accent: "#282a2a",
     },
@@ -339,7 +302,7 @@ export const pricing: Pricing[] = [
         price: "৳12,000",
         cadence: "per month",
         description:
-            "For businesses getting started. Focused management on a single channel, done right.",
+            "For businesses getting started. One channel, managed properly.",
         features: [
             "Facebook Page management (1 platform)",
             "10 posts/creatives per month",
@@ -411,11 +374,11 @@ export const compareRows: {
 export const faqs: { q: string; a: string }[] = [
     {
         q: "How long is a typical engagement?",
-        a: "Most clients start on a three-month foundation and roll into a quarterly retainer. We don't believe in lock-in, only in compounding work.",
+        a: "Most clients start on a three-month foundation and roll into a quarterly retainer. There is no lock-in.",
     },
     {
         q: "Do you work with early-stage companies?",
-        a: "Yes, with the right fit. We work with founders who treat brand and marketing as a strategic function, not a line item.",
+        a: "Yes, when it is a good fit. We work best with founders who take brand and marketing seriously from the start.",
     },
     {
         q: "Can we engage you for a single project?",
@@ -440,31 +403,31 @@ export const processSteps: {
         number: "01",
         title: "Discovery",
         description:
-            "We start with the business. Goals, constraints, audience, market: the truth, not the pitch.",
+            "We start with your business: goals, budget, customers and the market you sell in.",
     },
     {
         number: "02",
         title: "Strategy",
         description:
-            "We translate insight into a positioning, brand and growth strategy with sharp, defensible decisions.",
+            "We turn that into a plan. Who you are for, what you say and where the money goes.",
     },
     {
         number: "03",
         title: "Design & Build",
         description:
-            "Editorial design, performance-grade engineering and considered craft across every surface.",
+            "We make what the plan calls for: the brand, the pages, the posts and the ads.",
     },
     {
         number: "04",
         title: "Launch",
         description:
-            "A coordinated launch across earned, owned and paid, built for momentum, not noise.",
+            "Your page, your site and your ads go live together, all saying the same thing.",
     },
     {
         number: "05",
         title: "Compound",
         description:
-            "Weekly experiments and quarterly resets: the same team, getting sharper every month.",
+            "We test something new every week and reset the plan every quarter, with the same team.",
     },
 ];
 
@@ -472,43 +435,43 @@ export const timeline: { year: string; title: string; description: string }[] =
     [
         {
             year: "2024",
-            title: "Founded, one founder, one laptop.",
+            title: "One founder, one laptop",
             description:
-                "Draft to Brand started as an independent practice in Gaibandha, a single founder handling strategy, content, and client work directly, with a belief that small businesses deserved agency-grade marketing.",
+                "Draft to Brand started as an independent practice in Gaibandha. One founder handled the strategy, the content and the client work, because small businesses deserve agency-grade marketing too.",
         },
         {
             year: "2025",
-            title: "First flagship clients, real systems.",
+            title: "The first anchor clients",
             description:
-                "Onboarded our first anchor clients across healthcare and IT, building full social media systems, Meta Ads strategy, and reporting pipelines from the ground up, including Bengali-language content and professional client reporting.",
+                "Clients in healthcare and IT came on board. We built their social media, Meta Ads and monthly reports from the ground up, with content in Bengali and English.",
         },
         {
             year: "2026",
-            title: "Draft to Brand today.",
+            title: "A growing studio",
             description:
-                "A growing studio running live accounts across dental, IT, and e-commerce clients, with a hybrid pricing model, a telemarketing playbook for local businesses, and a working process for strategy, content, and paid media under one team.",
+                "We run live accounts for dental, IT and e-commerce clients, with strategy, content and paid media handled by one team.",
         },
     ];
 
 export const values: { title: string; description: string }[] = [
     {
-        title: "Strategy before design.",
+        title: "Strategy before design",
         description:
-            "Beautiful work that doesn't move the business isn't work we ship.",
+            "Nothing gets designed until we know who it is for and what it should change.",
     },
     {
-        title: "One team, start to finish.",
+        title: "One team, start to finish",
         description:
-            "The person who audits your business is the same one running your ads and reporting the results.",
+            "The person who audits your business also runs your ads and reports the results.",
     },
     {
-        title: "Editorial taste.",
+        title: "Work we would sign",
         description:
-            "We believe craft is a competitive advantage and we treat it that way.",
+            "Careful design is how a small business starts to look like one people can trust.",
     },
     {
-        title: "Operator's mindset.",
+        title: "We think like owners",
         description:
-            "We've sat in your seat. We think in pipelines, margins and revenue.",
+            "We look at pipelines, margins and revenue before we look at likes.",
     },
 ];

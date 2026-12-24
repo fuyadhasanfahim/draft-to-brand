@@ -33,7 +33,8 @@ export function LoginForm() {
     });
 
     return (
-        <form onSubmit={onSubmit} noValidate className="space-y-4">
+        // post: if it is sent before the script loads, the password stays out of the URL
+        <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
             <div className="space-y-1.5">
                 <label htmlFor="email" className="block text-sm font-medium">
                     Email

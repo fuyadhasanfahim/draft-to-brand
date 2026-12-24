@@ -1,138 +1,123 @@
+import Link from "next/link";
 import { Container } from "@/components/shared/container";
-import { Badge } from "@/components/shared/badge";
-import { services } from "@/lib/data";
+import { DotLine } from "@/components/shared/dot-line";
+import { PageHero } from "@/components/shared/page-hero";
 import { HomeCta } from "@/components/home/cta";
-import { Reveal } from "@/components/shared/animations";
-import {
-  IconCheck,
-  IconArrowUpRight,
-  IconLink,
-} from "@tabler/icons-react";
+import { AdTest, Positioning } from "@/components/home/services-preview";
+import { PageTest } from "@/components/services/page-test";
+import { services } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
-  title: "Services: Brand, Growth & Performance",
+  title: "Services: Brand, Meta Ads, Content and Websites",
   description:
-    "A full-service studio for brand, content, paid media, SEO, web and growth systems.",
+    "Brand strategy, Meta Ads, social media, content, SEO, websites and follow-up systems from one team in Bangladesh.",
   path: "/services",
 });
+
+const groups = [
+  {
+    title: "Decide what you stand for",
+    text: "Ads and posts only work when people can tell who you are for.",
+    slugs: ["brand-identity"],
+    visual: <Positioning />,
+    panel: "bg-paper",
+  },
+  {
+    title: "Get seen by the right people",
+    text: "Paid ads bring customers this month. Posts, articles and search bring them next year too.",
+    slugs: ["meta-ads", "social-media", "content-marketing", "seo"],
+    visual: <AdTest />,
+    panel:
+      "bg-ink bg-[radial-gradient(30rem_20rem_at_100%_100%,rgba(255,49,49,0.35),transparent_70%)] text-white",
+  },
+  {
+    title: "Turn visits into sales",
+    text: "The page they land on, the message they get after and the second order.",
+    slugs: ["web-design", "cro", "lead-gen", "automation"],
+    visual: <PageTest />,
+    panel: "bg-paper",
+  },
+].map((g) => ({
+  ...g,
+  services: g.slugs.map((slug) => services.find((s) => s.slug === slug)!),
+}));
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative isolate pt-36 pb-20 md:pt-44 md:pb-28">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_70%)]"
-        />
-        <Container>
-          <Reveal>
-            <Badge>Services</Badge>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="text-display mt-6 max-w-5xl text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl lg:text-[88px]">
-              Ten disciplines.
-              <br />
-              <span className="text-serif italic font-normal text-muted">
-                One studio.
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              We're not a marketplace of freelancers. Every service below is
-              delivered by a senior team that has lived inside the discipline
-              for a decade, and we only take on engagements where we can lead
-              with conviction.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        lines={["Everything between", "an idea and a sale"]}
+        intro="Pick the part you are stuck on, or hand us all of it. The same team does the plan, the work and the report."
+      >
+        <nav
+          aria-label="Services on this page"
+          className="animate-enter mt-14 border-t border-white/15 pt-8 md:mt-20"
+          style={{ animationDelay: "450ms" }}
+        >
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 font-heading text-xl font-bold tracking-[-0.02em] text-white/60 md:text-[1.75rem] md:leading-tight">
+            {groups
+              .flatMap((g) => g.services)
+              .map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`#${s.slug}`}
+                    className="transition hover:text-white hover:[text-shadow:0_0_24px_rgba(255,49,49,0.9)]"
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      </PageHero>
 
-      <section className="py-12 md:py-20">
-        <Container>
-          <div className="flex flex-col">
-            {services.map((service, idx) => (
-              <article
-                key={service.slug}
-                id={service.slug}
-                className={`grid scroll-mt-32 grid-cols-1 gap-8 border-t border-[color:var(--color-border)] py-14 md:grid-cols-12 md:gap-10 md:py-20 ${
-                  service.featured
-                    ? "relative -mx-6 rounded-3xl border-t-0 bg-[#282a2a] px-6 text-white md:-mx-10 md:px-10"
-                    : ""
-                }`}
-              >
-                <div className="flex flex-col gap-6 md:col-span-5">
-                  <div className="flex items-center gap-4">
-                    <span
-                      className={`text-display text-5xl font-medium ${
-                        service.featured ? "text-white/20" : "text-muted/30"
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <div
-                      className={`grid h-12 w-12 place-items-center rounded-2xl ${
-                        service.featured
-                          ? "bg-[#ff3131] text-white"
-                          : "bg-[#282a2a] text-white"
-                      }`}
-                    >
-                      <service.icon size={20} stroke={1.6} />
-                    </div>
-                  </div>
-                  <h2 className="text-display text-3xl font-medium leading-tight md:text-4xl">
-                    {service.title}
-                  </h2>
-                  <p
-                    className={`text-lg leading-relaxed ${
-                      service.featured ? "text-white/70" : "text-muted"
-                    }`}
-                  >
-                    {service.summary}
+      {groups.map((group, i) => (
+        <section
+          key={group.title}
+          className={cn("py-20 md:py-28", i > 0 && "border-t border-foreground/12")}
+        >
+          <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <h2 className="font-heading text-4xl leading-[1.02] font-bold tracking-[-0.035em] text-balance md:text-[3.25rem]">
+                  {group.title}
+                </h2>
+                <p className="mt-4 max-w-md text-lg leading-7 text-muted">
+                  {group.text}
+                </p>
+                <div
+                  aria-hidden
+                  className={cn("mt-10 rounded-[28px] p-6 md:p-10", group.panel)}
+                >
+                  {group.visual}
+                </div>
+              </div>
+            </div>
+
+            <DotLine light className="self-start [--gap:4rem] lg:col-span-7">
+              {group.services.map((s) => (
+                <article key={s.slug} id={s.slug} className="scroll-mt-32">
+                  <h3 className="font-heading text-[1.75rem] leading-tight font-bold tracking-[-0.03em] md:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-lg leading-7 text-muted">
+                    {s.summary}
                   </p>
-                </div>
-                <div className="md:col-span-7">
-                  <div
-                    className={
-                      service.featured
-                        ? "rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur md:p-9"
-                        : "glass-card rounded-3xl p-7 md:p-9"
-                    }
-                  >
-                    <div
-                      className={`text-xs uppercase tracking-[0.18em] ${
-                        service.featured ? "text-white/50" : "text-muted"
-                      }`}
-                    >
-                      What's included
-                    </div>
-                    <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-                      {service.capabilities.map((c) => (
-                        <li
-                          key={c}
-                          className="flex items-center gap-3 text-[15px]"
-                        >
-                          <span
-                            className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${
-                              service.featured
-                                ? "bg-[#ff3131]/20 text-[#ff3131]"
-                                : "bg-[#ff3131]/10 text-[#ff3131]"
-                            }`}
-                          >
-                            <IconCheck size={13} stroke={2.5} />
-                          </span>
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+                  <ul className="mt-6 grid max-w-xl text-base sm:grid-cols-2 sm:gap-x-10">
+                    {s.capabilities.map((c) => (
+                      <li key={c} className="border-t border-foreground/12 py-2.5">
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </DotLine>
+          </Container>
+        </section>
+      ))}
 
       <HomeCta />
     </>

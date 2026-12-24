@@ -1,56 +1,64 @@
 import { isValidObjectId } from 'mongoose';
 import { connectDB } from '@/lib/db/connect';
-import { BlogModel } from '@/models/blog';
+import { CaseStudyModel, type CaseStudyDocument } from '@/models/case-study';
+import { caseStudies } from '@/lib/data';
 import type {
-    BlogDTO,
-    BlogStatus,
-    CreateBlogInput,
-    UpdateBlogInput,
-} from '@/lib/blog-schema';
+    CaseStudyDTO,
+    CaseStudyStatus,
+    CreateCaseStudyInput,
+    UpdateCaseStudyInput,
+} from '@/lib/case-study-schema';
 
-export type { BlogDTO };
-
-/** Thrown when a slug collides with an existing post. */
-export class BlogSlugTakenError extends Error {
+/** Thrown when a slug collides with an existing case study. */
+export class CaseStudySlugTakenError extends Error {
     constructor(slug: string) {
         super(`The slug "${slug}" is already in use.`);
-        this.name = 'BlogSlugTakenError';
+        this.name = 'CaseStudySlugTakenError';
     }
 }
 
-type LeanBlog = {
-    _id: unknown;
-    title?: string;
-    slug?: string;
-    excerpt?: string;
-    coverImage?: string;
-    content?: string;
-    status?: BlogStatus;
-    publishedAt?: Date | null;
-    publishedBy?: string;
-    seoTitle?: string;
-    seoDescription?: string;
-    createdAt?: Date;
-    updatedAt?: Date;
-};
+type LeanCaseStudy = Partial<CaseStudyDocument> & { _id: unknown };
 
-function toDTO(doc: LeanBlog): BlogDTO {
+function toDTO(doc: LeanCaseStudy): CaseStudyDTO {
     return {
         id: String(doc._id),
         title: doc.title ?? '',
         slug: doc.slug ?? '',
-        excerpt: doc.excerpt ?? '',
+        client: doc.client ?? '',
+        industry: doc.industry ?? '',
+        year: doc.year ?? '',
+        summary: doc.summary ?? '',
         coverImage: doc.coverImage ?? '',
+        metrics: (doc.metrics ?? []).map(({ value, label }) => ({ value, label })),
         content: doc.content ?? '',
         status: doc.status ?? 'draft',
         publishedAt: doc.publishedAt ? new Date(doc.publishedAt).toISOString() : null,
-        publishedBy: doc.publishedBy ?? '',
         seoTitle: doc.seoTitle ?? '',
         seoDescription: doc.seoDescription ?? '',
         createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : '',
         updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : '',
     };
 }
+
+/** The studies shown on /work, in the same shape as the ones from the admin. */
+const builtIn: CaseStudyDTO[] = caseStudies.map((c) => ({
+    id: c.slug,
+    title: c.title,
+    slug: c.slug,
+    client: c.client,
+    industry: c.industry,
+    year: c.year,
+    summary: c.summary,
+    coverImage: c.image ?? '',
+    metrics: c.metrics,
+    content: `## Where they started\n\n${c.challenge}\n\n## What we did\n\n${c.strategy}\n\n## Where they are now\n\n${c.result}`,
+    status: 'published',
+    publishedAt: null,
+    seoTitle: '',
+    seoDescription: '',
+    createdAt: '',
+    updatedAt: '',
+}));
 
 function isDuplicateKeyError(error: unknown): boolean {
     return (
@@ -60,103 +68,90 @@ function isDuplicateKeyError(error: unknown): boolean {
     );
 }
 
-export async function listBlogs(
-    opts: { status?: BlogStatus } = {},
-): Promise<BlogDTO[]> {
+export async function listCaseStudies(
+    opts: { status?: CaseStudyStatus } = {},
+): Promise<CaseStudyDTO[]> {
     await connectDB();
     const filter = opts.status ? { status: opts.status } : {};
-    const docs = await BlogModel.find(filter)
+    const docs = await CaseStudyModel.find(filter)
         .sort({ publishedAt: -1, createdAt: -1 })
-        .lean<LeanBlog[]>()
+        .lean<LeanCaseStudy[]>()
         .exec();
     return docs.map(toDTO);
 }
 
-export async function getBlogById(id: string): Promise<BlogDTO | null> {
+/**
+ * Everything the public pages show: published studies first, then the built-in
+ * ones. Publishing a study with a built-in slug replaces the built-in version.
+ */
+export async function listPublishedCaseStudies(): Promise<CaseStudyDTO[]> {
+    // Without a database the built-in studies still show
+    const published = await listCaseStudies({ status: 'published' }).catch(() => []);
+    const slugs = new Set(published.map((c) => c.slug));
+    return [...published, ...builtIn.filter((c) => !slugs.has(c.slug))];
+}
+
+export async function getCaseStudyById(id: string): Promise<CaseStudyDTO | null> {
     if (!isValidObjectId(id)) return null;
     await connectDB();
-    const doc = await BlogModel.findById(id).lean<LeanBlog>().exec();
+    const doc = await CaseStudyModel.findById(id).lean<LeanCaseStudy>().exec();
     return doc ? toDTO(doc) : null;
 }
 
-export async function getBlogBySlug(slug: string): Promise<BlogDTO | null> {
+export async function createCaseStudy(
+    input: CreateCaseStudyInput,
+): Promise<CaseStudyDTO> {
     await connectDB();
-    const doc = await BlogModel.findOne({ slug: slug.toLowerCase().trim() })
-        .lean<LeanBlog>()
-        .exec();
-    return doc ? toDTO(doc) : null;
-}
-
-export async function createBlog(
-    input: CreateBlogInput,
-    actorName: string,
-): Promise<BlogDTO> {
-    await connectDB();
-
-    const isPublished = input.status === 'published';
     try {
-        const doc = await BlogModel.create({
+        const doc = await CaseStudyModel.create({
             ...input,
-            publishedAt: isPublished ? new Date() : null,
-            publishedBy: isPublished ? input.publishedBy || actorName : input.publishedBy ?? '',
+            publishedAt: input.status === 'published' ? new Date() : null,
         });
-        return toDTO(doc.toObject() as LeanBlog);
+        return toDTO(doc.toObject() as LeanCaseStudy);
     } catch (error) {
-        if (isDuplicateKeyError(error)) throw new BlogSlugTakenError(input.slug);
+        if (isDuplicateKeyError(error)) throw new CaseStudySlugTakenError(input.slug);
         throw error;
     }
 }
 
-export async function updateBlog(
+export async function updateCaseStudy(
     id: string,
-    input: UpdateBlogInput,
-    actorName: string,
-): Promise<BlogDTO | null> {
+    input: UpdateCaseStudyInput,
+): Promise<CaseStudyDTO | null> {
     if (!isValidObjectId(id)) return null;
     await connectDB();
 
-    const current = await BlogModel.findById(id).exec();
+    const current = await CaseStudyModel.findById(id).exec();
     if (!current) return null;
 
     const update: Record<string, unknown> = { ...input };
-
+    // Unpublishing keeps publishedAt so a re-publish shows the original date.
     if (input.status === 'published' && !current.get('publishedAt')) {
         update.publishedAt = new Date();
-        if (!input.publishedBy && !current.get('publishedBy')) {
-            update.publishedBy = actorName;
-        }
     }
-    // Unpublishing keeps publishedAt / publishedBy so a re-publish shows the
-    // original date.
 
     try {
-        const doc = await BlogModel.findByIdAndUpdate(id, update, {
+        const doc = await CaseStudyModel.findByIdAndUpdate(id, update, {
             new: true,
             runValidators: true,
         })
-            .lean<LeanBlog>()
+            .lean<LeanCaseStudy>()
             .exec();
         return doc ? toDTO(doc) : null;
     } catch (error) {
         if (isDuplicateKeyError(error)) {
-            throw new BlogSlugTakenError(String(input.slug ?? ''));
+            throw new CaseStudySlugTakenError(String(input.slug ?? ''));
         }
         throw error;
     }
 }
 
-export async function setBlogStatus(
-    id: string,
-    status: BlogStatus,
-    actorName: string,
-): Promise<BlogDTO | null> {
-    return updateBlog(id, { status }, actorName);
-}
-
-/** Deletes a post and returns its slug (or null if it did not exist). */
-export async function deleteBlog(id: string): Promise<string | null> {
+/** Deletes a case study and returns its slug (or null if it did not exist). */
+export async function deleteCaseStudy(id: string): Promise<string | null> {
     if (!isValidObjectId(id)) return null;
     await connectDB();
-    const res = await BlogModel.findByIdAndDelete(id).lean<LeanBlog>().exec();
+    const res = await CaseStudyModel.findByIdAndDelete(id)
+        .lean<LeanCaseStudy>()
+        .exec();
     return res?.slug ?? null;
 }

@@ -51,7 +51,7 @@ export async function login(input: unknown): Promise<LoginState> {
         name: process.env.ADMIN_NAME?.trim() || 'Admin',
     });
 
-    redirect('/admin/blogs');
+    redirect('/admin/case-studies');
 }
 
 export async function logout(): Promise<void> {

@@ -1,158 +1,102 @@
-import Link from "next/link";
-import { Container } from "@/components/shared/container";
-import { Badge } from "@/components/shared/badge";
-import { Reveal } from "@/components/shared/animations";
-import { ContactForm } from "@/components/contact/contact-form";
-import { siteConfig } from "@/lib/site";
-import { pageMetadata } from "@/lib/metadata";
 import {
+  IconArrowUpRight,
   IconBrandWhatsapp,
   IconCalendarEvent,
   IconMail,
-  IconArrowUpRight,
 } from "@tabler/icons-react";
+import { Container } from "@/components/shared/container";
+import { Headline } from "@/components/shared/headline";
+import { ContactForm } from "@/components/contact/contact-form";
+import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Contact: Let's Begin",
+  title: "Contact: Book a Call or Send a Message",
   description:
-    "Book a discovery call, send us a message, or message us on WhatsApp.",
+    "Book a 30-minute call, message us on WhatsApp or send the form. We reply within one business day.",
   path: "/contact",
 });
 
+const ways = [
+  {
+    icon: IconCalendarEvent,
+    title: "Book a 30-minute call",
+    text: "Pick a time that suits you.",
+    href: siteConfig.calendly,
+  },
+  {
+    icon: IconBrandWhatsapp,
+    title: "Message on WhatsApp",
+    text: "Best for a quick question.",
+    href: siteConfig.whatsappUrl,
+  },
+  {
+    icon: IconMail,
+    title: siteConfig.email,
+    text: "Best for a detailed brief.",
+    href: `mailto:${siteConfig.email}`,
+  },
+];
+
 export default function ContactPage() {
   return (
-    <>
-      <section className="relative pt-36 pb-16 md:pt-44 md:pb-24">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_70%)]"
-        />
-        <Container>
-          <Reveal>
-            <Badge>Let's talk</Badge>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="text-display mt-6 max-w-5xl text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl lg:text-[88px]">
-              Tell us about
-              <br />
-              <span className="text-serif italic font-normal text-muted">
-                your brand.
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              A senior partner reads every inquiry and replies within one
-              business day.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+    // Runs straight into the footer, so it takes back the footer's top margin
+    <section className="-mb-24 bg-ink bg-[radial-gradient(56rem_40rem_at_100%_20%,rgba(255,49,49,0.32),transparent_70%)] pt-32 pb-20 text-white md:-mb-32 md:pt-44 md:pb-32">
+      <Container className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-6">
+          <Headline
+            lines={["Tell us about", "your business"]}
+            className="text-[clamp(2.6rem,6.2vw,5.5rem)]"
+          />
+          <p
+            className="animate-enter mt-7 max-w-md text-lg leading-7 text-white/75 md:text-xl md:leading-[30px]"
+            style={{ animationDelay: "350ms" }}
+          >
+            We read every message ourselves and reply within one business day.
+          </p>
 
-      <section className="pb-24 md:pb-32">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="flex flex-col gap-4 lg:col-span-5">
-              <CtaCard
-                icon={<IconCalendarEvent size={20} />}
-                label="Book a discovery call"
-                title="30 minutes with a partner."
-                description="Pick a time that works; we'll come prepared with a take on your moment."
-                href={siteConfig.calendly}
-                external
-                accent
-              />
-              <CtaCard
-                icon={<IconBrandWhatsapp size={20} />}
-                label="WhatsApp"
-                title="Message us directly."
-                description="Quick questions, async timezones; we're on WhatsApp during business hours."
-                href={siteConfig.whatsappUrl}
-                external
-              />
-              <CtaCard
-                icon={<IconMail size={20} />}
-                label="Email"
-                title={siteConfig.email}
-                description="For RFPs and detailed briefs, email reaches us fastest."
-                href={`mailto:${siteConfig.email}`}
-              />
-            </div>
+          <ul
+            className="animate-enter mt-12 max-w-md md:mt-16"
+            style={{ animationDelay: "450ms" }}
+          >
+            {ways.map((w) => (
+              <li key={w.title} className="border-t border-white/15 last:border-b">
+                <a
+                  href={w.href}
+                  {...(w.href.startsWith("https") && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="group flex items-center gap-5 py-5"
+                >
+                  <w.icon
+                    aria-hidden
+                    size={28}
+                    stroke={1.5}
+                    className="shrink-0 text-primary transition group-hover:drop-shadow-[0_0_10px_rgba(255,49,49,0.9)]"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-heading text-xl font-bold tracking-[-0.02em] break-words">
+                      {w.title}
+                    </span>
+                    <span className="block text-base text-white/70">{w.text}</span>
+                  </span>
+                  <IconArrowUpRight
+                    aria-hidden
+                    size={24}
+                    stroke={1.5}
+                    className="shrink-0 text-white/50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <div className="lg:col-span-7">
-              <ContactForm />
-            </div>
-          </div>
-        </Container>
-      </section>
-    </>
+        <div className="lg:col-span-6">
+          <ContactForm />
+        </div>
+      </Container>
+    </section>
   );
-}
-
-function CtaCard({
-  icon,
-  label,
-  title,
-  description,
-  href,
-  external,
-  accent,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  title: string;
-  description: string;
-  href: string;
-  external?: boolean;
-  accent?: boolean;
-}) {
-  const inner = (
-    <div
-      className={`group flex items-start gap-5 rounded-3xl p-6 transition-all md:p-7 ${
-        accent
-          ? "bg-[#282a2a] text-white hover:-translate-y-0.5"
-          : "glass-card hover:-translate-y-0.5"
-      }`}
-    >
-      <div
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${
-          accent ? "bg-[#ff3131] text-white" : "bg-[#282a2a] text-white"
-        }`}
-      >
-        {icon}
-      </div>
-      <div className="flex flex-1 flex-col gap-1">
-        <span
-          className={`text-xs uppercase tracking-[0.18em] ${
-            accent ? "text-white/60" : "text-muted"
-          }`}
-        >
-          {label}
-        </span>
-        <span className="text-display text-xl font-medium leading-tight">
-          {title}
-        </span>
-        <span
-          className={`text-sm leading-relaxed ${
-            accent ? "text-white/70" : "text-muted"
-          }`}
-        >
-          {description}
-        </span>
-      </div>
-      <IconArrowUpRight
-        size={20}
-        className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-    </div>
-  );
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {inner}
-      </a>
-    );
-  }
-  return <Link href={href}>{inner}</Link>;
 }

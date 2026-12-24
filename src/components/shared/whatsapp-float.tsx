@@ -26,7 +26,7 @@ export function WhatsAppFloat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.92 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-card relative flex items-center gap-2 rounded-2xl py-3 pr-3 pl-4 text-sm font-medium text-foreground shadow-xl"
+            className="relative flex items-center gap-2 rounded-2xl border border-[color:var(--color-border)] bg-white py-3 pr-3 pl-4 text-sm font-medium text-foreground shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
           >
             <a
               href={siteConfig.whatsappUrl}
@@ -57,23 +57,14 @@ export function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="group relative grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.65)] transition-transform hover:scale-105"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
+        className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_0_18px_rgba(37,211,102,0.45),0_10px_36px_-6px_rgba(37,211,102,0.6)] transition-shadow hover:shadow-[0_0_28px_rgba(37,211,102,0.65),0_12px_48px_-4px_rgba(37,211,102,0.7)]"
       >
-        <span
-          aria-hidden
-          className="animate-ping-slow absolute inset-0 rounded-full bg-[#25D366]"
-        />
-        <span
-          aria-hidden
-          className="absolute inset-0 rounded-full bg-[#25D366]"
-        />
         <IconBrandWhatsapp
-          size={30}
-          stroke={1.6}
-          className="animate-heartbeat relative"
+          size={28}
+          stroke={1.5}
         />
       </motion.a>
     </div>

@@ -6,7 +6,7 @@ import { useDropzone } from "react-dropzone";
 import toast from "react-hot-toast";
 import { IconPhoto, IconX, IconLoader2 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
-import { uploadImage } from "@/lib/api/blogs";
+import { uploadImage } from "@/lib/api/case-studies";
 
 export function ImageDropzone({
   value,
@@ -98,11 +98,11 @@ export function ImageDropzone({
             : "Drag an image here, or click to choose"}
       </p>
       <p className="text-xs text-muted/70">
-        JPEG, PNG, WebP, AVIF or GIF · up to 5 MB
+        JPEG, PNG, WebP, AVIF or GIF, up to 5 MB
       </p>
       <p className="text-xs text-muted/70">
-        Best: landscape 16:9, around 1600×900 (min 1200×675). Portrait images
-        get cropped.
+        Best: landscape, around 1600×1200. The whole image is shown, nothing is
+        cropped.
       </p>
     </div>
   );

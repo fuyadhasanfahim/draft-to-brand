@@ -3,12 +3,20 @@
 import { useState } from "react";
 import type { z } from "zod";
 import { motion } from "framer-motion";
-import { IconArrowUpRight, IconCheck } from "@tabler/icons-react";
+import { DrawnTick } from "../shared/drawn-tick";
 import { contactSchema } from "@/lib/contact-schema";
 
 type Errors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
 
-const budgets = ["< $5k / mo", "$5k–$10k / mo", "$10k–$20k / mo", "$20k+ / mo"];
+const budgets = ["Around ৳12,000", "Around ৳19,000", "৳29,000 or more", "Not sure yet"];
+
+// Pencilled in until it is filled, like the rest of the site
+const inputClass =
+  "w-full border-b-2 border-dashed border-foreground/30 bg-transparent py-2.5 text-lg outline-none transition-colors placeholder:font-hand placeholder:text-xl placeholder:text-foreground/45 not-placeholder-shown:border-solid not-placeholder-shown:border-foreground focus:border-solid focus:border-primary";
+
+// The card is shorter than the form it replaces, so it would sit above the screen
+const showCard = (el: HTMLElement | null) =>
+  el?.scrollIntoView({ block: "center" });
 
 export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
@@ -63,18 +71,20 @@ export function ContactForm() {
   if (submitted) {
     return (
       <motion.div
+        ref={showCard}
+        role="status"
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="glass-card flex flex-col items-center gap-4 rounded-3xl p-12 text-center"
+        className="flex flex-col gap-4 rounded-[28px] bg-white p-7 text-foreground shadow-[0_40px_100px_-40px_rgba(0,0,0,0.8)] md:p-12"
       >
-        <div className="grid h-14 w-14 place-items-center rounded-full bg-[#ff3131] text-white">
-          <IconCheck size={22} stroke={2.5} />
-        </div>
-        <h3 className="text-display text-3xl font-medium">Message received.</h3>
-        <p className="max-w-md text-muted">
-          A senior partner will reply within one business day. In the meantime,
-          if you'd like to book a slot directly, use the discovery call link.
+        <DrawnTick className="w-16" />
+        <h2 className="mt-2 font-heading text-4xl font-bold tracking-[-0.035em]">
+          We have your message
+        </h2>
+        <p className="max-w-md text-lg leading-7 text-muted">
+          You will hear from us within one business day. If you would rather
+          talk now, pick a time for a call.
         </p>
       </motion.div>
     );
@@ -83,34 +93,34 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="glass-card flex flex-col gap-5 rounded-3xl p-7 md:p-10"
+      className="bg-draft flex flex-col gap-7 rounded-[28px] p-6 text-foreground shadow-[0_40px_100px_-40px_rgba(0,0,0,0.8)] md:p-10"
     >
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
         <Field
           name="name"
           label="Your name"
-          placeholder="Jane Cooper"
+          placeholder="Nusrat Jahan"
           error={errors.name}
         />
         <Field
           name="email"
           type="email"
           label="Email"
-          placeholder="jane@brand.com"
+          placeholder="you@yourshop.com"
           error={errors.email}
         />
       </div>
       <Field
         name="company"
-        label="Company"
-        placeholder="Northwind Apparel"
+        label="Business name (optional)"
+        placeholder="Your shop, clinic or company"
         error={errors.company}
       />
 
       <div className="flex flex-col gap-2">
         <span
           id="budget-label"
-          className="text-xs uppercase tracking-[0.16em] text-muted"
+          className="text-base font-semibold"
         >
           Monthly budget
         </span>
@@ -126,10 +136,10 @@ export function ContactForm() {
               role="radio"
               aria-checked={budget === b}
               onClick={() => setBudget(b)}
-              className={`rounded-full border px-4 py-2 text-sm transition-all ${
+              className={`rounded-full border px-4 py-2.5 text-base transition ${
                 budget === b
-                  ? "border-[#ff3131] bg-[#ff3131] text-white"
-                  : "border-[color:var(--color-border)] bg-white text-foreground hover:border-foreground/30"
+                  ? "border-primary bg-primary font-semibold text-white shadow-[0_0_18px_rgba(255,49,49,0.5)]"
+                  : "border-foreground/20 bg-white text-foreground hover:border-foreground/50"
               }`}
             >
               {b}
@@ -138,7 +148,7 @@ export function ContactForm() {
         </div>
         <input type="hidden" name="budget" value={budget} />
         {errors.budget && (
-          <span role="alert" className="text-xs text-[color:var(--color-primary-text)]">
+          <span role="alert" className="text-sm text-[color:var(--color-primary-text)]">
             {errors.budget}
           </span>
         )}
@@ -147,9 +157,9 @@ export function ContactForm() {
       <div className="flex flex-col gap-2">
         <label
           htmlFor="contact-message"
-          className="text-xs uppercase tracking-[0.16em] text-muted"
+          className="text-base font-semibold"
         >
-          Tell us about your brand
+          What do you need help with?
         </label>
         <textarea
           id="contact-message"
@@ -157,14 +167,14 @@ export function ContactForm() {
           rows={5}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          placeholder="What's the moment you're in? What does success look like in 12 months?"
-          className="rounded-2xl border border-[color:var(--color-border)] bg-white px-4 py-3.5 text-[15px] outline-none transition-colors focus:border-foreground/40"
+          placeholder="We sell sarees on Facebook. Orders dropped after Eid and our ads cost more every month."
+          className={inputClass}
         />
         {errors.message && (
           <span
             id="contact-message-error"
             role="alert"
-            className="text-xs text-[color:var(--color-primary-text)]"
+            className="text-sm text-[color:var(--color-primary-text)]"
           >
             {errors.message}
           </span>
@@ -182,8 +192,7 @@ export function ContactForm() {
         disabled={submitting}
         className="btn-accent mt-2 self-start disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {submitting ? "Sending…" : "Send message"}
-        <IconArrowUpRight size={18} />
+        {submitting ? "Sending" : "Send message"}
       </button>
     </form>
   );
@@ -208,7 +217,7 @@ function Field({
     <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="text-xs uppercase tracking-[0.16em] text-muted"
+        className="text-base font-semibold"
       >
         {label}
       </label>
@@ -219,10 +228,10 @@ function Field({
         placeholder={placeholder}
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}
-        className="rounded-2xl border border-[color:var(--color-border)] bg-white px-4 py-3.5 text-[15px] outline-none transition-colors focus:border-foreground/40"
+        className={inputClass}
       />
       {error && (
-        <span id={errorId} role="alert" className="text-xs text-[color:var(--color-primary-text)]">
+        <span id={errorId} role="alert" className="text-sm text-[color:var(--color-primary-text)]">
           {error}
         </span>
       )}

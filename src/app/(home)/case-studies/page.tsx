@@ -1,69 +1,87 @@
+import Link from "next/link";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { Container } from "@/components/shared/container";
-import { Badge } from "@/components/shared/badge";
-import { Reveal } from "@/components/shared/animations";
-import { BlogCard } from "@/components/blog/blog-card";
-import { listBlogs } from "@/lib/blog-service";
+import { PageHero } from "@/components/shared/page-hero";
+import { HomeCta } from "@/components/home/cta";
+import { listPublishedCaseStudies } from "@/lib/case-study-service";
 import { pageMetadata } from "@/lib/metadata";
 
 export const revalidate = 60;
 
 export const metadata = pageMetadata({
-  title: "Blog: Brand & Growth Notes",
+  title: "Case Studies",
   description:
-    "Field notes on branding, marketing, and growth from the Draft To Brand studio.",
-  path: "/blog",
+    "The full story behind our client work: what was wrong, what we did and what changed.",
+  path: "/case-studies",
 });
 
-export default async function BlogIndexPage() {
-  let posts: Awaited<ReturnType<typeof listBlogs>> = [];
-  try {
-    posts = await listBlogs({ status: "published" });
-  } catch {
-    posts = [];
-  }
+export default async function CaseStudiesPage() {
+  const caseStudies = await listPublishedCaseStudies();
 
   return (
     <>
-      <section className="relative pt-36 pb-16 md:pt-44 md:pb-20">
+      <PageHero
+        lines={["How each result", "actually happened"]}
+        intro="The full story behind our client work: what was wrong, what we did about it and what changed."
+      />
+
+      <section className="py-16 md:py-24">
         <Container>
-          <Reveal>
-            <Badge>The studio journal</Badge>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="text-display mt-6 max-w-4xl text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl">
-              Ideas worth
-              <br />
-              <span className="text-serif italic font-normal text-muted">
-                building on.
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              Practical thinking on branding, marketing, and growth — written by
-              the team doing the work.
-            </p>
-          </Reveal>
+          <ul>
+            {caseStudies.map((c) => {
+              const lead = c.metrics.at(0);
+              return (
+                <li
+                  key={c.id}
+                  className="border-b border-foreground/15 first:border-t"
+                >
+                  <Link
+                    href={`/case-studies/${c.slug}`}
+                    className="group relative grid gap-6 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-14"
+                  >
+                    {/* The row lights up from the left, like the line on the home page */}
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-0 -bottom-px h-[3px] origin-left scale-x-0 rounded-full bg-primary shadow-[0_0_16px_rgba(255,49,49,0.7)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    />
+                    {lead && (
+                      <p className="md:col-span-4">
+                        <span className="block font-heading text-[3.25rem] leading-none font-extrabold sm:text-6xl tracking-[-0.05em] tabular-nums transition-colors duration-300 group-hover:text-primary lg:text-7xl">
+                          {lead.value}
+                        </span>
+                        <span className="mt-2 block text-base text-muted">
+                          {lead.label}
+                        </span>
+                      </p>
+                    )}
+                    <div className={lead ? "md:col-span-7" : "md:col-span-11"}>
+                      <p className="text-base text-muted">
+                        {[c.client, c.year].filter(Boolean).join(", ")}
+                      </p>
+                      <h2 className="mt-2 font-heading text-[1.75rem] leading-[1.08] font-bold tracking-[-0.03em] text-balance md:text-4xl">
+                        {c.title}
+                      </h2>
+                      {c.summary && (
+                        <p className="mt-3 line-clamp-2 max-w-xl text-lg leading-7 text-muted">
+                          {c.summary}
+                        </p>
+                      )}
+                    </div>
+                    <IconArrowUpRight
+                      aria-hidden
+                      size={36}
+                      stroke={1.5}
+                      className="hidden justify-self-end text-muted transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary md:block"
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 
-      <section className="pb-28 md:pb-36">
-        <Container>
-          {posts.length === 0 ? (
-            <p className="text-muted">
-              No posts published yet — check back soon.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post, i) => (
-                <Reveal key={post.id} delay={Math.min(i, 5) * 0.05}>
-                  <BlogCard blog={post} />
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </Container>
-      </section>
+      <HomeCta />
     </>
   );
 }

@@ -3,35 +3,34 @@ import Link from "next/link";
 import { IconPencilPlus } from "@tabler/icons-react";
 import { requireAdmin } from "@/lib/auth/dal";
 import { PageHeader } from "@/components/admin/page-header";
-import { BlogTable } from "@/components/admin/blog-table";
+import { CaseStudyTable } from "@/components/admin/case-study-table";
 
 export const metadata: Metadata = {
-  title: "Blogs",
+  title: "Case studies",
   robots: { index: false, follow: false },
 };
 
-export default async function AdminBlogsPage() {
+export default async function AdminCaseStudiesPage() {
   await requireAdmin();
 
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        eyebrow="Content"
-        title="Blog posts"
-        description="Write, publish, and manage the articles that carry your ads."
+        title="Case studies"
+        description="Write, publish and manage the client stories on the Case Studies page."
         actions={
           <Link
-            href="/admin/blogs/new"
-            aria-label="Write a new blog post"
-            title="Write a new blog post"
+            href="/admin/case-studies/new"
+            aria-label="Write a new case study"
+            title="Write a new case study"
             className="btn-primary"
           >
             <IconPencilPlus size={16} stroke={2} />
-            New post
+            New case study
           </Link>
         }
       />
-      <BlogTable />
+      <CaseStudyTable />
     </div>
   );
 }

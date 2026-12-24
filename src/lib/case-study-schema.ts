@@ -1,7 +1,9 @@
 import { z } from 'zod';
 
-export const blogStatuses = ['draft', 'published'] as const;
-export type BlogStatus = (typeof blogStatuses)[number];
+export const caseStudyStatuses = ['draft', 'published'] as const;
+export type CaseStudyStatus = (typeof caseStudyStatuses)[number];
+
+export const MAX_METRICS = 4;
 
 export const slugSchema = z
     .string()
@@ -14,67 +16,67 @@ export const slugSchema = z
         'Use lowercase letters, numbers, and single hyphens only.',
     );
 
-// Field validators without defaults — shared by create and update. Defaults are
+// Field validators without defaults, shared by create and update. Defaults are
 // added only on the create schema so an update PATCH never resurrects a field
 // the caller did not send (zod `.partial()` still applies `.default()`).
 const fields = {
     title: z.string().trim().min(3, 'Title is too short.').max(160),
     slug: slugSchema,
-    excerpt: z.string().trim().max(300),
-    coverImage: z.union([z.url('Enter a valid image URL.'), z.literal('')]),
+    client: z.string().trim().min(2, "Enter the client's name.").max(120),
+    industry: z.string().trim().max(120),
+    year: z.string().trim().max(20),
+    summary: z.string().trim().max(300),
+    // next/image and the CSP only allow Cloudinary, so any other host would break the page
+    coverImage: z.union(
+        [
+            z.literal(''),
+            z.url({ protocol: /^https$/, hostname: /^res\.cloudinary\.com$/ }),
+        ],
+        { error: 'Upload the cover image here. Links to other sites do not work.' },
+    ),
+    metrics: z
+        .array(
+            z.object({
+                value: z.string().trim().min(1, 'Add the number.').max(24),
+                label: z.string().trim().min(1, 'Say what it measures.').max(60),
+            }),
+        )
+        .max(MAX_METRICS),
     content: z.string().trim().min(1, 'Write some content first.'),
-    publishedBy: z.string().trim().max(80),
     seoTitle: z.string().trim().max(70),
     seoDescription: z.string().trim().max(200),
-    status: z.enum(blogStatuses),
+    status: z.enum(caseStudyStatuses),
 };
 
-export const createBlogSchema = z.object({
+export const createCaseStudySchema = z.object({
     title: fields.title,
     slug: fields.slug,
-    excerpt: fields.excerpt.optional().default(''),
+    client: fields.client,
+    industry: fields.industry.optional().default(''),
+    year: fields.year.optional().default(''),
+    summary: fields.summary.optional().default(''),
     coverImage: fields.coverImage.optional().default(''),
+    metrics: fields.metrics.optional().default([]),
     content: fields.content,
-    publishedBy: fields.publishedBy.optional().default(''),
     seoTitle: fields.seoTitle.optional().default(''),
     seoDescription: fields.seoDescription.optional().default(''),
     status: fields.status.optional().default('draft'),
 });
 
-export const updateBlogSchema = z.object(fields).partial();
+export const updateCaseStudySchema = z.object(fields).partial();
 
-export const statusUpdateSchema = z.object({ status: fields.status });
+/** Editor form shape: every field present, `status` handled by the submit button. */
+export const caseStudyFormSchema = z.object(fields).omit({ status: true });
 
-/** Editor form shape — every field present, `status` handled by the submit button. */
-export const blogFormSchema = z.object({
-    title: fields.title,
-    slug: fields.slug,
-    excerpt: fields.excerpt,
-    coverImage: fields.coverImage,
-    content: fields.content,
-    publishedBy: fields.publishedBy,
-    seoTitle: fields.seoTitle,
-    seoDescription: fields.seoDescription,
-});
+export type CaseStudyFormValues = z.infer<typeof caseStudyFormSchema>;
+export type CreateCaseStudyInput = z.infer<typeof createCaseStudySchema>;
+export type UpdateCaseStudyInput = z.infer<typeof updateCaseStudySchema>;
 
-export type BlogFormValues = z.infer<typeof blogFormSchema>;
-
-export type CreateBlogInput = z.infer<typeof createBlogSchema>;
-export type UpdateBlogInput = z.infer<typeof updateBlogSchema>;
-
-/** Serializable blog shape returned by the service and the API (dates as ISO strings). */
-export type BlogDTO = {
+/** Serializable shape returned by the service and the API (dates as ISO strings). */
+export type CaseStudyDTO = CaseStudyFormValues & {
     id: string;
-    title: string;
-    slug: string;
-    excerpt: string;
-    coverImage: string;
-    content: string;
-    status: BlogStatus;
+    status: CaseStudyStatus;
     publishedAt: string | null;
-    publishedBy: string;
-    seoTitle: string;
-    seoDescription: string;
     createdAt: string;
     updatedAt: string;
 };

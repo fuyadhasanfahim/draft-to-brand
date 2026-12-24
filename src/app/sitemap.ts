@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
 import { tools } from "@/lib/tools";
-import { listBlogs } from "@/lib/blog-service";
+import { listPublishedCaseStudies } from "@/lib/case-study-service";
 
 const staticRoutes = [
   "",
@@ -11,7 +11,7 @@ const staticRoutes = [
   "/pricing",
   "/tools",
   ...tools.map((tool) => `/tools/${tool.slug}`),
-  "/blog",
+  "/case-studies",
   "/contact",
 ];
 
@@ -25,19 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.8,
   }));
 
-  let posts: Awaited<ReturnType<typeof listBlogs>> = [];
-  try {
-    posts = await listBlogs({ status: "published" });
-  } catch {
-    // DB unavailable at build — ship the static routes only.
-  }
-
-  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${siteConfig.url}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt || post.publishedAt || now),
+  const caseStudies = await listPublishedCaseStudies();
+  const caseStudyEntries: MetadataRoute.Sitemap = caseStudies.map((c) => ({
+    url: `${siteConfig.url}/case-studies/${c.slug}`,
+    lastModified: new Date(c.updatedAt || now),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...postEntries];
+  return [...staticEntries, ...caseStudyEntries];
 }

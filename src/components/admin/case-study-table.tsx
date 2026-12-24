@@ -15,12 +15,12 @@ import {
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/shared/badge";
 import {
-  blogKeys,
-  fetchBlogs,
-  updateBlog,
-  deleteBlog,
-  type BlogDTO,
-} from "@/lib/api/blogs";
+  caseStudyKeys,
+  fetchCaseStudies,
+  updateCaseStudy,
+  deleteCaseStudy,
+  type CaseStudyDTO,
+} from "@/lib/api/case-studies";
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -28,13 +28,13 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function BlogTable() {
+export function CaseStudyTable() {
   const queryClient = useQueryClient();
 
-  const { data: blogs, isPending, isError, error, refetch, isFetching } =
+  const { data: caseStudies, isPending, isError, error, refetch, isFetching } =
     useQuery({
-      queryKey: blogKeys.list("all"),
-      queryFn: () => fetchBlogs("all"),
+      queryKey: caseStudyKeys.list("all"),
+      queryFn: () => fetchCaseStudies("all"),
     });
 
   const statusMutation = useMutation({
@@ -44,9 +44,9 @@ export function BlogTable() {
     }: {
       id: string;
       status: "draft" | "published";
-    }) => updateBlog(id, { status }),
-    onSuccess: (_blog, { status }) => {
-      queryClient.invalidateQueries({ queryKey: blogKeys.all });
+    }) => updateCaseStudy(id, { status }),
+    onSuccess: (_saved, { status }) => {
+      queryClient.invalidateQueries({ queryKey: caseStudyKeys.all });
       toast.success(status === "published" ? "Published" : "Moved to draft");
     },
     onError: (err) =>
@@ -54,10 +54,10 @@ export function BlogTable() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => deleteBlog(id),
+    mutationFn: (id: string) => deleteCaseStudy(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogKeys.all });
-      toast.success("Post deleted");
+      queryClient.invalidateQueries({ queryKey: caseStudyKeys.all });
+      toast.success("Case study deleted");
     },
     onError: (err) =>
       toast.error(err instanceof Error ? err.message : "Could not delete"),
@@ -67,7 +67,7 @@ export function BlogTable() {
     return (
       <Shell>
         <IconLoader2 className="mx-auto animate-spin text-muted" size={22} />
-        <p className="mt-2 text-sm text-muted">Loading posts…</p>
+        <p className="mt-2 text-sm text-muted">Loading case studies</p>
       </Shell>
     );
   }
@@ -76,13 +76,13 @@ export function BlogTable() {
     return (
       <Shell>
         <p className="text-sm text-[color:var(--color-primary-text)]">
-          {error instanceof Error ? error.message : "Could not load posts."}
+          {error instanceof Error ? error.message : "Could not load case studies."}
         </p>
         <button
           type="button"
           onClick={() => refetch()}
-          aria-label="Retry loading posts"
-          title="Retry loading posts"
+          aria-label="Retry loading case studies"
+          title="Retry loading case studies"
           className="btn-secondary mx-auto mt-4 px-4 py-2 text-sm"
         >
           <IconRefresh size={15} stroke={2} />
@@ -92,20 +92,20 @@ export function BlogTable() {
     );
   }
 
-  if (blogs.length === 0) {
+  if (caseStudies.length === 0) {
     return (
       <Shell>
-        <p className="text-display text-lg font-medium">No posts yet</p>
+        <p className="text-display text-lg font-medium">No case studies yet</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-muted">
-          Create your first post to start placing ads inside articles.
+          Write the first one, or upload a markdown file and let it fill the form.
         </p>
         <Link
-          href="/admin/blogs/new"
-          aria-label="Write a new blog post"
-          title="Write a new blog post"
+          href="/admin/case-studies/new"
+          aria-label="Write a new case study"
+          title="Write a new case study"
           className="btn-primary mx-auto mt-5 px-4 py-2 text-sm"
         >
-          New post
+          New case study
         </Link>
       </Shell>
     );
@@ -125,31 +125,31 @@ export function BlogTable() {
             </tr>
           </thead>
           <tbody className={cn(isFetching && "opacity-60")}>
-            {blogs.map((blog) => (
+            {caseStudies.map((caseStudy) => (
               <Row
-                key={blog.id}
-                blog={blog}
+                key={caseStudy.id}
+                caseStudy={caseStudy}
                 onToggle={() =>
                   statusMutation.mutate({
-                    id: blog.id,
-                    status: blog.status === "published" ? "draft" : "published",
+                    id: caseStudy.id,
+                    status: caseStudy.status === "published" ? "draft" : "published",
                   })
                 }
                 toggling={
                   statusMutation.isPending &&
-                  statusMutation.variables?.id === blog.id
+                  statusMutation.variables?.id === caseStudy.id
                 }
                 onDelete={() => {
                   if (
                     window.confirm(
-                      `Delete "${blog.title}"? This cannot be undone.`,
+                      `Delete "${caseStudy.title}"? This cannot be undone.`,
                     )
                   ) {
-                    deleteMutation.mutate(blog.id);
+                    deleteMutation.mutate(caseStudy.id);
                   }
                 }}
                 deleting={
-                  deleteMutation.isPending && deleteMutation.variables === blog.id
+                  deleteMutation.isPending && deleteMutation.variables === caseStudy.id
                 }
               />
             ))}
@@ -161,31 +161,31 @@ export function BlogTable() {
 }
 
 function Row({
-  blog,
+  caseStudy,
   onToggle,
   toggling,
   onDelete,
   deleting,
 }: {
-  blog: BlogDTO;
+  caseStudy: CaseStudyDTO;
   onToggle: () => void;
   toggling: boolean;
   onDelete: () => void;
   deleting: boolean;
 }) {
-  const published = blog.status === "published";
+  const published = caseStudy.status === "published";
   const busy = toggling || deleting;
 
   return (
     <tr className="border-b border-border last:border-0">
       <td className="px-5 py-4">
         <Link
-          href={`/admin/blogs/${blog.id}/edit`}
+          href={`/admin/case-studies/${caseStudy.id}/edit`}
           className="font-medium text-foreground hover:underline"
         >
-          {blog.title}
+          {caseStudy.title}
         </Link>
-        <p className="mt-0.5 font-mono text-xs text-muted">/blog/{blog.slug}</p>
+        <p className="mt-0.5 font-mono text-xs text-muted">/case-studies/{caseStudy.slug}</p>
       </td>
       <td className="px-5 py-4">
         <Badge tone={published ? "dark" : "default"}>
@@ -193,28 +193,25 @@ function Row({
         </Badge>
       </td>
       <td className="px-5 py-4 text-muted">
-        {blog.publishedAt ? (
+        {caseStudy.publishedAt ? (
           <>
             <span className="text-foreground">
-              {format(new Date(blog.publishedAt), "d MMM yyyy")}
+              {format(new Date(caseStudy.publishedAt), "d MMM yyyy")}
             </span>
-            {blog.publishedBy && (
-              <span className="block text-xs">by {blog.publishedBy}</span>
-            )}
           </>
         ) : (
-          "—"
+          "Not yet"
         )}
       </td>
       <td className="px-5 py-4 text-muted">
-        {formatDistanceToNow(new Date(blog.updatedAt), { addSuffix: true })}
+        {formatDistanceToNow(new Date(caseStudy.updatedAt), { addSuffix: true })}
       </td>
       <td className="px-5 py-4">
         <div className="flex items-center justify-end gap-1">
           <Link
-            href={`/admin/blogs/${blog.id}/edit`}
-            aria-label={`Edit "${blog.title}"`}
-            title={`Edit "${blog.title}"`}
+            href={`/admin/case-studies/${caseStudy.id}/edit`}
+            aria-label={`Edit "${caseStudy.title}"`}
+            title={`Edit "${caseStudy.title}"`}
             className="rounded-lg p-1.5 text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
           >
             <IconPencil size={16} stroke={2} />
@@ -225,13 +222,13 @@ function Row({
             disabled={busy}
             aria-label={
               published
-                ? `Unpublish "${blog.title}"`
-                : `Publish "${blog.title}"`
+                ? `Unpublish "${caseStudy.title}"`
+                : `Publish "${caseStudy.title}"`
             }
             title={
               published
-                ? `Unpublish "${blog.title}"`
-                : `Publish "${blog.title}"`
+                ? `Unpublish "${caseStudy.title}"`
+                : `Publish "${caseStudy.title}"`
             }
             className="rounded-lg p-1.5 text-muted transition-colors hover:bg-foreground/5 hover:text-foreground disabled:opacity-50"
           >
@@ -247,8 +244,8 @@ function Row({
             type="button"
             onClick={onDelete}
             disabled={busy}
-            aria-label={`Delete "${blog.title}"`}
-            title={`Delete "${blog.title}"`}
+            aria-label={`Delete "${caseStudy.title}"`}
+            title={`Delete "${caseStudy.title}"`}
             className="rounded-lg p-1.5 text-muted transition-colors hover:bg-primary/10 hover:text-[color:var(--color-primary-text)] disabled:opacity-50"
           >
             {deleting ? (

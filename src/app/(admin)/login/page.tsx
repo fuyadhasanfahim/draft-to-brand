@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default async function LoginPage() {
     if (await getCurrentAdmin()) {
-        redirect('/admin/blogs');
+        redirect('/admin/case-studies');
     }
 
     return (
@@ -22,7 +22,7 @@ export default async function LoginPage() {
                         Admin sign in
                     </h1>
                     <p className="mt-1 mb-6 text-sm text-muted">
-                        Restricted area — authorized users only.
+                        Only authorized users can sign in here.
                     </p>
                     <LoginForm />
                 </div>

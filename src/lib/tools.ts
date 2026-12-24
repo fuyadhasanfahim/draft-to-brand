@@ -5,6 +5,8 @@ export type Tool = {
     slug: string;
     title: string;
     summary: string;
+    /** One line for the navbar menu */
+    short: string;
     icon: ComponentType<IconProps>;
     category: string;
 };
@@ -14,7 +16,8 @@ export const tools: Tool[] = [
         slug: 'pricing-calculator',
         title: 'Product Pricing Calculator',
         summary:
-            'Plug in your product cost, delivery, return rate and margins, instantly get the price to sell at and the maximum ad cost-per-result that keeps you profitable.',
+            'Put in your product cost, delivery, return rate and margin. You get the price to sell at, and the most you can pay for one sale in ads and still make a profit.',
+        short: 'The price to sell at, and the most an ad sale can cost you.',
         icon: IconCalculator,
         category: 'E-commerce',
     },
@@ -22,7 +25,8 @@ export const tools: Tool[] = [
         slug: 'brand-audit-checklist',
         title: 'Brand Audit Checklist',
         summary:
-            'Answer 15 quick questions about your page, content, ads and trust signals, get an instant brand health score and see exactly where the gaps are.',
+            'Answer 15 questions about your page, content, ads and how much people trust you. You get a score out of 100 and see your weakest areas.',
+        short: '15 questions, one score and your weakest areas.',
         icon: IconClipboardCheck,
         category: 'Branding',
     },

@@ -16,25 +16,25 @@ import { useUIStore } from "@/lib/stores/ui-store";
 
 const navItems = [
     {
-        label: "All posts",
-        href: "/admin/blogs",
+        label: "Case studies",
+        href: "/admin/case-studies",
         icon: IconArticle,
-        title: "View and manage all blog posts",
+        title: "View and manage all case studies",
     },
     {
-        label: "New post",
-        href: "/admin/blogs/new",
+        label: "New case study",
+        href: "/admin/case-studies/new",
         icon: IconPencilPlus,
-        title: "Write a new blog post",
+        title: "Write a new case study",
     },
 ];
 
 function isActive(pathname: string, href: string): boolean {
-    if (href === "/admin/blogs") {
+    if (href === "/admin/case-studies") {
         return (
-            pathname === "/admin/blogs" ||
-            (pathname.startsWith("/admin/blogs/") &&
-                !pathname.startsWith("/admin/blogs/new"))
+            pathname === "/admin/case-studies" ||
+            (pathname.startsWith("/admin/case-studies/") &&
+                !pathname.startsWith("/admin/case-studies/new"))
         );
     }
     return pathname === href;
@@ -65,11 +65,11 @@ export function Sidebar({ adminName }: { adminName: string }) {
             >
                 <div className="flex items-center justify-between px-5 pt-6">
                     <Link
-                        href="/admin/blogs"
+                        href="/admin/case-studies"
                         onClick={closeSidebar}
                         className="inline-flex items-center"
-                        aria-label="Draft To Brand — go to blog posts"
-                        title="Draft To Brand — go to blog posts"
+                        aria-label="Draft To Brand, all case studies"
+                        title="Draft To Brand, all case studies"
                     >
                         <Image
                             src="/logo.png"

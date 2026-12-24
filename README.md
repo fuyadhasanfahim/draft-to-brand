@@ -37,7 +37,7 @@ Marketing site for **Draft To Brand** — a full-service digital marketing and b
 | Icons | [Tabler Icons](https://tabler.io/icons) (`@tabler/icons-react`) |
 | Forms / validation | [Zod](https://zod.dev) |
 | Email | [Nodemailer](https://nodemailer.com) over SMTP |
-| Fonts | `next/font/google` — Inter (Latin), Instrument Serif (display accents), Hind Siliguri (Bangla script fallback) |
+| Fonts | `next/font/google` — Inter (Latin), Red Hat Display (headings), Caveat Brush (handwriting), Hind Siliguri (Bangla script fallback) |
 | Images | `next/image`, with Cloudinary as an allowed remote image source |
 | Analytics | Google Analytics 4 (gtag.js) + Meta/Facebook Pixel, loaded via `next/script` (`afterInteractive`, non-blocking) |
 | Linting | ESLint 9 (`eslint-config-next`) |
@@ -52,11 +52,14 @@ src/
       about/                # /about
       services/             # /services
       work/                 # /work
+      case-studies/         # /case-studies and /case-studies/[slug]
       pricing/              # /pricing
       contact/              # /contact
       tools/                 # /tools (listing) and /tools/[slug] (individual free tools)
+    (admin)/                # /login and the /admin case study dashboard
     api/
-      contact/route.ts      # POST handler — validates + emails contact form submissions
+      case-studies/         # Create, read, update and delete case studies (admin only)
+      contact/route.ts      # POST handler: validates and emails contact form submissions
     layout.tsx               # Root layout: fonts, metadata, JSON-LD, analytics
     globals.css              # Tailwind v4 theme tokens (colors, fonts)
     robots.ts / sitemap.ts   # Generated robots.txt / sitemap.xml
@@ -64,13 +67,14 @@ src/
   components/
     layout/                  # Navbar, Footer, MobileMenu
     home/                    # Homepage sections (hero, testimonials, services preview, CTA…)
-    shared/                  # Reusable primitives: Badge, Container, Reveal animation, WhatsApp float…
+    shared/                  # Reusable parts: PageHero, Headline, DotLine, Container, WhatsApp float…
     tools/                   # Free tools, e.g. pricing-calculator.tsx
     contact/                 # Contact form
     pricing/                 # Pricing cards, FAQ
   lib/
     site.ts                  # siteConfig (name, url, socials, contact info) + nav links
-    data.ts                  # Services, work/portfolio, testimonials content
+    data.ts                  # Services, built-in case studies, testimonials content
+    case-study-import.ts     # Reads an uploaded .md file into the case study form
     tools.ts                 # Registry of /tools/[slug] pages
     metadata.ts               # Shared `pageMetadata()` helper for per-page SEO metadata
     contact-schema.ts         # Zod schema for the contact form
@@ -130,20 +134,44 @@ npm run lint    # Run ESLint
 ## Features
 
 - **Marketing pages** — Home, About, Services, Work, Pricing, Contact, plus a `/tools` hub for free interactive tools (currently: a bilingual EN/বাংলা product pricing calculator at `/tools/pricing-calculator`, driven by the URL's `?lang=` query param via `next/navigation`).
+- **Case studies**: written in the admin dashboard at `/admin/case-studies` and stored in MongoDB. The studies in `src/lib/data.ts` always show; one saved in the dashboard with the same slug replaces the built-in one. Needs `MONGODB_URI`, the `ADMIN_*` variables, `AUTH_SECRET` and the `CLOUDINARY_*` variables (see `.env.example`).
 - **Contact form** — client-side Zod validation ([`src/lib/contact-schema.ts`](src/lib/contact-schema.ts)) mirrored server-side in the API route, with HTML email notifications sent via Nodemailer.
 - **SEO** — per-page metadata via a shared `pageMetadata()` helper, Open Graph + Twitter Card tags, JSON-LD `Organization` structured data, generated `sitemap.xml` / `robots.txt`.
 - **Analytics** — GA4 + Meta Pixel, loaded non-blocking (`afterInteractive`) so they never delay first paint.
 - **Content Security Policy** and standard security headers (HSTS-adjacent headers, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) configured in [`next.config.ts`](next.config.ts).
 
+### Case study `.md` files
+
+Drop a `.md` file on the editor and it fills the form. Front matter is the surest way:
+
+```md
+---
+title: From zero online presence to booked patients
+client: The Ultimate Tooth Station
+industry: Dental clinic
+year: 2025
+summary: Two sentences about the result.
+metrics:
+  - 45+ monthly appointment inquiries
+  - 6.8% post engagement rate
+---
+
+## Where they started
+
+The full story goes here.
+```
+
+Without front matter, the first heading becomes the title, the first paragraph becomes the summary, lines like `**Client:** Name` fill their field, and a "Key numbers" list or table becomes the metrics. Check the reader with `node scripts/check-case-study-import.mjs`.
+
 ## SEO, performance & accessibility
 
 This site is actively tuned against Lighthouse audits (mobile). Notable decisions baked into the codebase:
 
-- The shared `<Reveal>` entrance animation ([`src/components/shared/animations/reveal.tsx`](src/components/shared/animations/reveal.tsx)) intentionally **never sets `opacity: 0`** on first paint — only a `transform: translateY`. Animating opacity from 0 on above-the-fold content delays Largest Contentful Paint until JS hydrates; don't reintroduce that pattern on hero/LCP-candidate elements.
+- Entrance animations never set `opacity: 0` on the first paint of a headline, only a transform. Fading in content at the top of the page delays Largest Contentful Paint.
 - The brand red (`--color-primary: #ff3131`) fails WCAG AA contrast at small text sizes on light backgrounds (~3.66:1). Use `--color-primary-text` (`#c92a2a`, ~5.46:1) for small red text instead; keep `--color-primary` for buttons/large elements/backgrounds where contrast isn't the concern.
 - The logo is self-hosted at `public/logo.png` (resized to 1040px wide via `sharp`) rather than fetched from Cloudinary on every page load — the original Cloudinary asset was an unoptimized ~900 KB, 12,300×3,997px master file, wildly oversized for a ~40px-tall navbar logo.
 - `images.minimumCacheTTL` in `next.config.ts` is set to 1 year, since the remaining remote (Cloudinary) images use version-hashed, effectively immutable URLs.
-- Footer navigation column labels are `<p>`, not `<h4>` — no page on the site has an `<h3>`, so a footer `<h4>` created a heading-hierarchy skip flagged by Lighthouse's accessibility audit.
+- Footer navigation column labels are `<p>`, not headings, so they do not break the heading order on any page.
 
 ## Security
 

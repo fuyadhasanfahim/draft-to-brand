@@ -1,71 +1,45 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { IconBrandWhatsapp } from "@tabler/icons-react";
+import { siteConfig } from "@/lib/site";
 import { Container } from "../shared/container";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { GlowLine } from "../shared/glow-line";
 
 export function HomeCta() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
-
   return (
-    <section ref={ref} className="relative isolate py-28 md:py-36">
+    <section>
       <Container>
-        <motion.div
-          style={{ y }}
-          className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#ff3131] via-[#e62828] to-[#a01818] p-7 text-white md:rounded-[40px] md:p-20"
-        >
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_50%)]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 -right-20 h-[420px] w-[420px] rounded-full bg-white/10 blur-3xl"
-          />
-          <div className="relative flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/70">
-                <span className="grid h-1.5 w-1.5 rounded-full bg-white" />
-                Let's begin
-              </span>
-              <h2 className="text-display mt-6 text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl">
-                Your brand,<br />
-                <span className="text-serif italic font-normal text-white/80">
-                  on the cover.
-                </span>
-              </h2>
-              <p className="mt-8 max-w-md text-lg text-white/80">
-                Book a 30-minute discovery call. We'll tell you honestly if
-                there's a fit, and what your first 90 days could look like.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 md:items-end">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-[15px] font-medium text-[#282a2a] transition-transform hover:-translate-y-0.5"
-              >
-                Book Discovery Call
-                <IconArrowUpRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
-              >
-                or view our work →
-              </Link>
-            </div>
+        <div className="relative isolate overflow-hidden rounded-[28px] bg-[linear-gradient(to_bottom_right,#ff3131,#e62828_50%,#a01818)] p-8 pb-56 text-white shadow-[0_0_60px_rgba(255,49,49,0.35),0_40px_120px_-30px_rgba(255,49,49,0.65)] md:rounded-[40px] md:p-16 md:pb-16 lg:p-20">
+          <h2 className="max-w-2xl font-heading text-5xl leading-[0.98] font-bold tracking-[-0.04em] text-balance md:text-7xl">
+            Tell us where your business is stuck
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-7 md:text-xl md:leading-[30px]">
+            In a 30-minute call we&apos;ll tell you honestly if we can help, and
+            what your first 90 days could look like.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="btn-light">
+              Book a 30-minute call
+            </Link>
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline-light"
+            >
+              <IconBrandWhatsapp size={20} stroke={1.75} />
+              Message on WhatsApp
+            </a>
           </div>
-        </motion.div>
+          <GlowLine
+            viewBox="0 0 560 420"
+            path="M20 330 C 90 210 200 150 270 200 C 335 250 290 380 210 372 C 130 362 150 240 240 185 C 330 130 430 120 530 40"
+            head="M438 40 L530 40 L498 126"
+            width={15}
+            color="#ffffff"
+            glow="#ffd0b0"
+            className="pointer-events-none absolute right-6 bottom-6 -z-10 w-64 md:right-10 md:bottom-10 md:w-[34%]"
+          />
+        </div>
       </Container>
     </section>
   );

@@ -1,107 +1,80 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { IconArrowUpRight } from '@tabler/icons-react';
 import { Container } from '@/components/shared/container';
-import { Badge } from '@/components/shared/badge';
-import { Reveal } from '@/components/shared/animations';
+import { PageHero } from '@/components/shared/page-hero';
+import { AuditPreview, PricePreview } from '@/components/tools/tool-previews';
 import { tools } from '@/lib/tools';
 import { pageMetadata } from '@/lib/metadata';
-import { IconArrowUpRight } from '@tabler/icons-react';
+import { cn } from '@/lib/utils';
 
 export const metadata = pageMetadata({
     title: 'Free Tools for Growing Brands',
     description:
-        'Free calculators and utilities from Draft to Brand, built for founders running e-commerce and D2C brands in Bangladesh.',
+        'A product pricing calculator and a brand audit for shops and brands in Bangladesh. Free, in English and Bangla.',
     path: '/tools',
 });
+
+const previews: Record<string, ReactNode> = {
+    'pricing-calculator': <PricePreview />,
+    'brand-audit-checklist': <AuditPreview />,
+};
 
 export default function ToolsPage() {
     return (
         <>
-            <section className="relative isolate pt-36 pb-20 md:pt-44 md:pb-28">
-                <div
-                    aria-hidden
-                    className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_70%)]"
-                />
-                <Container>
-                    <Reveal>
-                        <Badge>Free Tools</Badge>
-                    </Reveal>
-                    <Reveal delay={0.05}>
-                        <h1 className="text-display mt-6 max-w-4xl text-4xl font-medium leading-[0.95] sm:text-5xl md:text-7xl">
-                            Tools we built
-                            <br />
-                            <span className="text-serif italic font-normal text-muted">
-                                for our clients, free for you.
-                            </span>
-                        </h1>
-                    </Reveal>
-                    <Reveal delay={0.1}>
-                        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-                            No sign-up, no catch. Practical calculators and utilities we use with our own
-                            clients, made free for any founder running a brand.
-                        </p>
-                    </Reveal>
-                </Container>
-            </section>
+            <PageHero
+                lines={['Free tools we use', 'with our own clients']}
+                intro="Made for shops and brands in Bangladesh. They work in English and Bangla."
+            />
 
-            <section className="pb-28 md:pb-36">
-                <Container>
-                    <div className="flex flex-col gap-6">
-                        {tools.map((tool, i) => {
-                            const accent = i % 2 === 0 ? '#ff3131' : '#282a2a';
-                            return (
-                                <Reveal key={tool.slug} delay={i * 0.06}>
-                                    <Link
-                                        href={`/tools/${tool.slug}`}
-                                        className="group grid grid-cols-1 overflow-hidden rounded-3xl border border-[color:var(--color-border)] bg-background transition-colors hover:bg-surface md:grid-cols-5"
+            <section className="py-16 md:py-24">
+                <Container className="flex flex-col gap-5">
+                    {tools.map((tool, i) => {
+                        const dark = i % 2 === 0;
+                        return (
+                            <Link
+                                key={tool.slug}
+                                href={`/tools/${tool.slug}`}
+                                className={cn(
+                                    'group grid gap-12 rounded-[28px] p-7 transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,49,49,0.4),0_30px_70px_-30px_rgba(255,49,49,0.55)] md:p-12 lg:grid-cols-2 lg:gap-16',
+                                    dark
+                                        ? 'bg-ink bg-[radial-gradient(40rem_28rem_at_100%_100%,rgba(255,49,49,0.32),transparent_70%)] text-white'
+                                        : 'bg-paper',
+                                )}
+                            >
+                                <div className="flex flex-col items-start">
+                                    <h2 className="font-heading text-4xl leading-[1.02] font-bold tracking-[-0.035em] text-balance md:text-5xl">
+                                        {tool.title}
+                                    </h2>
+                                    <p
+                                        className={cn(
+                                            'mt-4 mb-8 max-w-md text-lg leading-7',
+                                            dark ? 'text-white/75' : 'text-muted',
+                                        )}
                                     >
-                                        <div className="flex flex-col gap-5 p-7 md:col-span-2 md:gap-6 md:p-10">
-                                            <span className="text-xs uppercase tracking-[0.18em] text-muted">
-                                                {tool.category}
-                                            </span>
-                                            <div className="flex flex-col gap-3">
-                                                <h3 className="text-display text-2xl font-medium leading-tight md:text-3xl">
-                                                    {tool.title}
-                                                </h3>
-                                                <p className="text-[15px] leading-relaxed text-muted">
-                                                    {tool.summary}
-                                                </p>
-                                            </div>
-                                            <div className="mt-auto flex items-center gap-2 text-sm font-medium text-foreground">
-                                                Use tool
-                                                <IconArrowUpRight
-                                                    size={16}
-                                                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                                />
-                                            </div>
-                                        </div>
-                                        <div
-                                            className="relative isolate min-h-[220px] overflow-hidden md:col-span-3"
-                                            style={{
-                                                background:
-                                                    accent === '#ff3131'
-                                                        ? 'linear-gradient(135deg, #ff3131 0%, #c62525 60%, #7a1818 100%)'
-                                                        : 'linear-gradient(135deg, #282a2a 0%, #1a1c1c 100%)',
-                                            }}
-                                        >
-                                            <div
-                                                aria-hidden
-                                                className="absolute inset-0 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22><circle cx=%221%22 cy=%221%22 r=%221%22 fill=%22white%22 opacity=%220.12%22/></svg>')]"
-                                            />
-                                            <div
-                                                aria-hidden
-                                                className="pointer-events-none absolute -right-10 -bottom-10 h-56 w-56 rounded-full bg-white/10 blur-3xl transition-transform duration-500 group-hover:scale-110"
-                                            />
-                                            <div className="absolute inset-0 flex items-center justify-center">
-                                                <div className="grid h-24 w-24 place-items-center rounded-full border border-white/15 bg-white/10 backdrop-blur transition-transform duration-500 group-hover:scale-105 md:h-28 md:w-28">
-                                                    <tool.icon size={40} stroke={1.5} className="text-white md:size-11" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </Link>
-                                </Reveal>
-                            );
-                        })}
-                    </div>
+                                        {tool.summary}
+                                    </p>
+                                    <span
+                                        className={cn(
+                                            'mt-auto',
+                                            dark ? 'btn-accent' : 'btn-primary',
+                                        )}
+                                    >
+                                        Open the tool
+                                        <IconArrowUpRight
+                                            size={18}
+                                            stroke={1.75}
+                                            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        />
+                                    </span>
+                                </div>
+                                <div aria-hidden className="flex items-center">
+                                    {previews[tool.slug]}
+                                </div>
+                            </Link>
+                        );
+                    })}
                 </Container>
             </section>
         </>
