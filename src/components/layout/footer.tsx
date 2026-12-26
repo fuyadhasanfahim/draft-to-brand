@@ -8,8 +8,6 @@ import {
 import { services } from '@/lib/data';
 import { FooterWordmark } from './footer-wordmark';
 
-const footerServices = services.slice(0, 6);
-
 export function Footer() {
     const year = new Date().getFullYear();
     return (
@@ -48,7 +46,7 @@ export function Footer() {
                             ))}
                         </FooterCol>
                         <FooterCol title="Services">
-                            {footerServices.map((s) => (
+                            {services.map((s) => (
                                 <FooterLink
                                     key={s.slug}
                                     href={`/services#${s.slug}`}

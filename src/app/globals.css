@@ -262,6 +262,23 @@ a:focus-visible {
     animation: marquee 50s linear infinite;
   }
 
+  /* The timer under the review being shown */
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* A review's words, inked one after another */
+  @keyframes ink {
+    from {
+      opacity: 0.2;
+    }
+  }
+  .animate-ink {
+    animation: ink 500ms ease-out backwards;
+  }
+
   /* A spark that travels along a pathLength=1 line */
   @keyframes spark {
     from {

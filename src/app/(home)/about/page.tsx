@@ -1,10 +1,12 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { DotLine } from "@/components/shared/dot-line";
 import { DrawnTick } from "@/components/shared/drawn-tick";
 import { PageHero } from "@/components/shared/page-hero";
 import { HomeCta } from "@/components/home/cta";
 import { Process } from "@/components/home/process";
-import { timeline, values } from "@/lib/data";
+import { ceo, timeline, values } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -48,6 +50,54 @@ export default function AboutPage() {
             The person who plans your strategy is also the one who reports what it
             did, with the real numbers.
           </p>
+          <p className="mt-4 max-w-xl text-lg leading-7 text-muted">
+            In 2026 we started working with international clients, and their
+            good reviews followed.
+          </p>
+        </Container>
+      </section>
+
+      <section className="pb-24 md:pb-36">
+        <Container className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* The portrait stands a head taller than its panel */}
+          <div className="pt-24 lg:col-span-5">
+            <div className="relative h-[26rem] rounded-[28px] bg-[linear-gradient(to_bottom_right,#f02d2d,#a01818)] md:h-[32rem] md:rounded-[40px]">
+              <div className="absolute inset-x-0 -top-24 bottom-0 flex justify-center overflow-hidden rounded-b-[28px] md:rounded-b-[40px]">
+                <Image
+                  {...ceo.photo}
+                  alt={`The ${ceo.role} of Draft To Brand`}
+                  sizes="420px"
+                  className="h-[34rem] w-auto max-w-none shrink-0 md:h-[42rem]"
+                />
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <h2 className="font-heading text-4xl leading-[1.02] font-bold tracking-[-0.035em] text-balance md:text-6xl">
+              Meet our CEO and founder
+            </h2>
+            <div className="mt-6 flex max-w-xl flex-col gap-4 text-lg leading-7 text-muted">
+              <p>
+                Draft To Brand began in Gaibandha in 2024 as a practice of one.
+                Our founder did the strategy, the content and the client work
+                from a single laptop, because small businesses deserve good
+                marketing too.
+              </p>
+              <p>
+                Clinics and IT firms came first. In 2026 the work crossed the
+                border, and Dawat Restaurant in Italy became our international
+                client.
+              </p>
+              <p>
+                There is a team now, and the rule from the first year still
+                holds: decide who it is for before anything gets designed, then
+                report what it did with the real numbers.
+              </p>
+            </div>
+            <Link href="/team" className="btn-secondary mt-8">
+              Meet the team
+            </Link>
+          </div>
         </Container>
       </section>
 

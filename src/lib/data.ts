@@ -1,162 +1,110 @@
-import {
-    IconBrandMeta,
-    IconChartBar,
-    IconCode,
-    IconCursorText,
-    IconPaint,
-    IconRocket,
-    IconSearch,
-    IconShare,
-    IconSparkles,
-    type IconProps,
-} from "@tabler/icons-react";
-import type { ComponentType } from "react";
-
 export type Service = {
     slug: string;
     title: string;
     summary: string;
-    icon: ComponentType<IconProps>;
-    capabilities: string[];
+    /** What the work is made of. */
+    includes: string[];
 };
 
+export const servicesHeading = "Seven services. One growth direction.";
+export const servicesIntro =
+    "Social media management is what we do most. Six more services build on it, from ads and branding to SaaS.";
+
+// The core service first. Pages number them 1 to 7, in this order
 export const services: Service[] = [
     {
-        slug: "web-design",
-        title: "Website Design & Development",
+        slug: "social-media-management",
+        title: "Social Media Management",
         summary:
-            "Fast websites and online shops, planned around the one thing you want a visitor to do.",
-        icon: IconCode,
-        capabilities: [
-            "Next.js Development",
-            "Webflow Builds",
-            "E-commerce Integration",
-            "Conversion-Focused UX",
-            "Page Speed Optimization",
-            "Post-Launch Support",
+            "A month of posts planned ahead and made for each platform, with someone answering your customers and checking what works.",
+        includes: [
+            "Social media strategy",
+            "Content calendar & planning",
+            "Social media management",
+            "Community management",
+            "Performance monitoring",
         ],
     },
     {
-        slug: "brand-identity",
-        title: "Brand Identity & Strategy",
+        slug: "digital-marketing-paid-advertising",
+        title: "Digital Marketing & Paid Advertising",
         summary:
-            "We settle who you are for, what you are called and how you look, so every post, ad and page after that has something to stand on.",
-        icon: IconSparkles,
-        capabilities: [
-            "Positioning & Naming",
-            "Logo & Visual Systems",
-            "Verbal Identity & Tone of Voice",
-            "Brand Guidelines",
-            "Competitor & Market Research",
-            "Launch Toolkit",
+            "Meta and Google ads aimed at the people most likely to buy, with the budget moved to what works.",
+        includes: [
+            "Meta Ads management",
+            "Google Ads management",
+            "Campaign strategy",
+            "Audience targeting",
+            "Retargeting & campaign optimization",
         ],
     },
     {
-        slug: "social-media",
-        title: "Social Media Marketing",
+        slug: "brand-strategy-identity",
+        title: "Brand Strategy & Identity",
         summary:
-            "A month of posts planned ahead and made for each platform, with someone answering your customers.",
-        icon: IconShare,
-        capabilities: [
-            "Channel Strategy",
-            "Content Calendars",
-            "Community Management",
-            "Creator Partnerships",
-            "Platform-Native Production",
-            "Monthly Performance Reviews",
+            "What your brand stands for, and a look that says it the same way everywhere.",
+        includes: [
+            "Brand positioning",
+            "Brand strategy",
+            "Brand identity development",
+            "Logo & visual identity",
+            "Brand guidelines",
         ],
     },
     {
-        slug: "content-marketing",
-        title: "Content Marketing",
+        slug: "content-strategy-marketing",
+        title: "Content Strategy & Marketing",
         summary:
-            "Articles, captions and video scripts written around the questions your customers already ask.",
-        icon: IconCursorText,
-        capabilities: [
-            "Editorial Strategy",
-            "Copywriting",
-            "Video Scripts",
-            "Distribution Planning",
-            "SEO-Aligned Publishing",
-            "Content Performance Audits",
+            "The stories your customers care about, planned and turned into content for every channel.",
+        includes: [
+            "Content strategy",
+            "Content planning",
+            "Social media content",
+            "Brand storytelling",
+            "Content marketing",
         ],
     },
     {
-        slug: "seo",
-        title: "Search Engine Optimization",
+        slug: "marketing-strategy-consultancy",
+        title: "Marketing Strategy & Consultancy",
         summary:
-            "We fix what stops search engines from reading your site, then build the pages and links that help you rank, month after month.",
-        icon: IconSearch,
-        capabilities: [
-            "Technical SEO",
-            "On-Page Optimization",
-            "Programmatic Content",
-            "Link Building",
-            "Site Architecture",
-            "Quarterly Ranking Reports",
+            "We study your market and your competitors, then give you a plan you can follow.",
+        includes: [
+            "Market research",
+            "Competitor analysis",
+            "Marketing roadmap",
+            "Business growth strategy",
+            "Marketing consultancy",
         ],
     },
     {
-        slug: "meta-ads",
-        title: "Meta Ads",
-        summary:
-            "Facebook and Instagram campaigns. We test several ads at once, move your budget to the one that sells, and tell you every week what it did.",
-        icon: IconBrandMeta,
-        capabilities: [
-            "Creative Strategy",
-            "Testing Frameworks",
-            "UGC Production",
-            "Retargeting",
-            "Scaling Strategy",
-            "Weekly Optimization Reports",
-        ],
-    },
-    {
-        slug: "automation",
-        title: "Marketing Automation",
-        summary:
-            "Email, SMS and CRM flows that follow up with every customer for you, so a first order has a better chance of a second.",
-        icon: IconRocket,
-        capabilities: [
-            "Lifecycle Email",
-            "SMS Flows",
-            "CRM Setup & Management",
-            "Workflow Automation",
-            "Audience Segmentation",
-            "Revenue Attribution Reporting",
-        ],
-    },
-    {
-        slug: "lead-gen",
+        slug: "lead-generation",
         title: "Lead Generation",
         summary:
-            "We find the right people, reach out and sort the serious ones from the rest, so your calendar fills with meetings worth taking.",
-        icon: IconChartBar,
-        capabilities: [
-            "Outbound Prospecting",
-            "Inbound Capture",
-            "Partnership Pipelines",
-            "Sales Enablement",
-            "Lead Scoring",
-            "Pipeline Reporting",
+            "Campaigns that bring in enquiries, and follow-up that turns them into customers.",
+        includes: [
+            "Lead generation strategy",
+            "B2B lead generation",
+            "Lead campaign management",
+            "Lead funnel strategy",
+            "Lead nurturing strategy",
         ],
     },
     {
-        slug: "cro",
-        title: "Conversion Optimization",
+        slug: "saas-product-marketing",
+        title: "SaaS Product & Marketing Consultancy",
         summary:
-            "We find where visitors drop off, test a fix, and keep the version that sells more.",
-        icon: IconPaint,
-        capabilities: [
-            "A/B Testing",
-            "Behavioral Research",
-            "Funnel Analysis",
-            "Heatmaps & Session Recordings",
-            "Funnel Redesign",
-            "Experiment Roadmaps",
+            "For software founders: what to build, who it is for and how to bring it to market.",
+        includes: [
+            "SaaS product strategy",
+            "Product positioning",
+            "Go-to-market strategy",
+            "SaaS marketing strategy",
         ],
     },
 ];
+
+export const [coreService, ...otherServices] = services;
 
 export type CaseStudy = {
     slug: string;
@@ -172,27 +120,8 @@ export type CaseStudy = {
     image?: string;
 };
 
+/** Finished stories with numbers. Each one gets its own page. */
 export const caseStudies: CaseStudy[] = [
-    {
-        slug: "an-nisas-world",
-        client: "An Nisa's World",
-        industry: "Women's Fashion & Embroidery",
-        year: "2024",
-        title: "Turning an offline reputation into an active online storefront.",
-        image: "https://res.cloudinary.com/dqfvrpai8/image/upload/v1783246623/WhatsApp_Image_2026-07-05_at_4.15.55_PM_3_asyhuk.jpg",
-        summary:
-            "We built An Nisa's World's social media presence from the ground up, turning decades of offline trust into a consistent, order-generating online channel.",
-        challenge:
-            "An Nisa's World had a loyal customer base built over years of word-of-mouth, but almost no organized digital presence: inconsistent posting, no content calendar, and no clear brand voice across platforms.",
-        strategy:
-            "We built a structured bilingual content calendar mixing product storytelling, behind-the-scenes embroidery process content, and direct-response posts designed to move followers into DMs rather than passive scrolling. Every post followed a consistent visual and tonal identity.",
-        result: "Within a few months of consistent, structured posting, the page saw steady growth in engagement and a real increase in DM inquiries converting into orders, giving the brand a repeatable content system it could run on its own going forward.",
-        metrics: [
-            { label: "Page Engagement", value: "+140%" },
-            { label: "Monthly DM Inquiries", value: "3.2×" },
-            { label: "Follower Growth", value: "+65%" },
-        ],
-    },
     {
         slug: "ultimate-tooth-station",
         client: "The Ultimate Tooth Station",
@@ -235,27 +164,305 @@ export const caseStudies: CaseStudy[] = [
     },
 ];
 
+/** Industries we have worked in, in the order they are shown. */
+export const industries = [
+    "Food & Hospitality",
+    "E-commerce & Retail",
+    "Education & EdTech",
+    "Healthcare",
+    "Interior & Architecture",
+    "Electronics & Technology",
+] as const;
+export type Industry = (typeof industries)[number];
+
+export type Project = {
+    slug: string;
+    client: string;
+    /** What the business is, in its own words. */
+    kind: string;
+    /** Where it belongs in the industry filter. */
+    industries: Industry[];
+    /** Left out until the client's details are written down. */
+    focus?: string;
+    summary?: string;
+    services: string[];
+    /** Slugs in `services` that this work used. */
+    serviceSlugs: string[];
+    featured?: boolean;
+    /** Slug in `caseStudies`, when there is a photo, numbers and a full story. */
+    study?: string;
+};
+
+// The client history. Dawat first, because it is our international client
+export const projects: Project[] = [
+    {
+        slug: "dawat-restaurant",
+        client: "Dawat Restaurant",
+        kind: "International restaurant and hospitality",
+        industries: ["Food & Hospitality"],
+        focus: "International market, social media and paid advertising",
+        summary:
+            "A client in Italy with more than one business. We run the social media and marketing for them from Bangladesh.",
+        services: [
+            "Social media management",
+            "Digital marketing strategy",
+            "Meta paid advertising",
+            "Social media content planning",
+            "Multiple business account management",
+        ],
+        serviceSlugs: [
+            "social-media-management",
+            "digital-marketing-paid-advertising",
+            "content-strategy-marketing",
+        ],
+        featured: true,
+    },
+    {
+        slug: "ultimate-tooth-station",
+        client: "The Ultimate Tooth Station",
+        kind: "Dental clinic",
+        industries: ["Healthcare"],
+        focus: "Healthcare branding and patient acquisition",
+        summary:
+            "A dental clinic in Dhaka Cantonment. We worked on it from the first brand identity through to the digital marketing.",
+        services: [
+            "Brand identity development",
+            "Logo design",
+            "Brand strategy",
+            "Digital marketing strategy",
+            "Meta paid advertising",
+        ],
+        serviceSlugs: [
+            "digital-marketing-paid-advertising",
+            "brand-strategy-identity",
+            "lead-generation",
+        ],
+        featured: true,
+        study: "ultimate-tooth-station",
+    },
+    {
+        slug: "shikhaloy",
+        client: "Shikhaloy",
+        kind: "EdTech and SaaS",
+        industries: ["Education & EdTech"],
+        focus: "SaaS product marketing and business development",
+        summary:
+            "Software that makes running a school or college simpler. Beside the marketing, we worked on building the product and setting the business strategy.",
+        services: [
+            "Digital marketing strategy",
+            "Paid advertising",
+            "SaaS product building consultancy",
+            "Product marketing strategy",
+            "Business and marketing consultancy",
+            "Content strategy",
+        ],
+        serviceSlugs: [
+            "digital-marketing-paid-advertising",
+            "content-strategy-marketing",
+            "marketing-strategy-consultancy",
+            "saas-product-marketing",
+        ],
+        featured: true,
+    },
+    {
+        slug: "daily-mart",
+        client: "Daily Mart",
+        kind: "E-commerce and F-commerce",
+        industries: ["E-commerce & Retail"],
+        focus: "E-commerce marketing and customer acquisition",
+        summary:
+            "A shop in Bangladesh that sells online and on Facebook. We ran its digital marketing and paid advertising.",
+        services: [
+            "Digital marketing strategy",
+            "Meta Ads campaign management",
+            "Paid advertising",
+            "E-commerce customer acquisition",
+        ],
+        serviceSlugs: ["digital-marketing-paid-advertising"],
+        featured: true,
+    },
+    {
+        slug: "aangon-studio",
+        client: "Aangon Studio",
+        kind: "Interior design",
+        industries: ["Interior & Architecture"],
+        focus: "Visual identity, social media and digital marketing",
+        summary:
+            "An interior design firm. We brought order to how the brand looks and how it shows up online.",
+        services: [
+            "Social media management",
+            "Digital marketing",
+            "Meta paid advertising",
+            "Social media content strategy",
+            "Brand visual communication",
+        ],
+        serviceSlugs: [
+            "social-media-management",
+            "digital-marketing-paid-advertising",
+            "brand-strategy-identity",
+            "content-strategy-marketing",
+        ],
+        featured: true,
+    },
+    {
+        slug: "an-nisas-world",
+        client: "An Nisa's World",
+        kind: "Fashion and lifestyle retail",
+        industries: ["E-commerce & Retail"],
+        focus: "Brand development and visual identity",
+        summary:
+            "A retail brand for women. We worked on it from the earliest brand decisions to the identity people see.",
+        services: [
+            "Brand strategy",
+            "Brand identity development",
+            "Logo design",
+            "Visual identity",
+            "Brand direction",
+        ],
+        serviceSlugs: ["brand-strategy-identity"],
+        featured: true,
+    },
+    {
+        slug: "english-care",
+        client: "English Care",
+        kind: "English language academy",
+        industries: ["Education & EdTech"],
+        focus: "Education marketing and student acquisition",
+        summary:
+            "An English language academy. The marketing had two jobs: bring in students and grow the academy's presence online.",
+        services: [
+            "Digital marketing strategy",
+            "Meta paid advertising",
+            "Content planning",
+            "Marketing strategy",
+        ],
+        serviceSlugs: [
+            "digital-marketing-paid-advertising",
+            "content-strategy-marketing",
+            "marketing-strategy-consultancy",
+            "lead-generation",
+        ],
+        featured: true,
+    },
+    {
+        slug: "family-realty",
+        client: "Family Realty",
+        kind: "Herbal and healthcare products, sold online",
+        industries: ["E-commerce & Retail"],
+        focus: "Business consultancy, content strategy and paid advertising",
+        summary:
+            "A business selling herbal medicine and health products. We advised on the marketing, planned the content and ran the ads.",
+        services: [
+            "Marketing consultancy",
+            "Content strategy",
+            "Digital marketing strategy",
+            "Meta paid advertising",
+        ],
+        serviceSlugs: [
+            "digital-marketing-paid-advertising",
+            "content-strategy-marketing",
+            "marketing-strategy-consultancy",
+        ],
+        featured: true,
+    },
+    {
+        slug: "raihans-english-academy",
+        client: "Raihan's English Academy",
+        kind: "English language learning",
+        industries: ["Education & EdTech"],
+        focus: "Student acquisition and digital advertising",
+        summary:
+            "An English learning centre. We ran the paid campaigns that promote it and bring in students.",
+        services: [
+            "Meta paid advertising",
+            "Campaign management",
+            "Audience targeting",
+            "Marketing strategy",
+        ],
+        serviceSlugs: [
+            "digital-marketing-paid-advertising",
+            "marketing-strategy-consultancy",
+            "lead-generation",
+        ],
+        featured: true,
+    },
+    {
+        slug: "bindu-it",
+        client: "Bindu IT",
+        kind: "IT training and computer accessories",
+        industries: ["Education & EdTech", "Electronics & Technology"],
+        focus: "Digital marketing and business promotion",
+        summary:
+            "An IT training centre that also sells computer hardware and accessories. We ran its digital marketing.",
+        services: [
+            "Digital marketing",
+            "Meta paid advertising",
+            "Campaign management",
+            "Business promotion",
+        ],
+        serviceSlugs: ["digital-marketing-paid-advertising"],
+    },
+    {
+        slug: "bindutel",
+        client: "BinduTel",
+        kind: "Mobile and electronics e-commerce",
+        industries: ["E-commerce & Retail", "Electronics & Technology"],
+        focus: "E-commerce advertising",
+        summary:
+            "Mobile phones and related products, sold on Facebook and online. We ran the paid marketing.",
+        services: [
+            "Digital marketing",
+            "Meta paid advertising",
+            "Campaign management",
+            "Audience targeting",
+        ],
+        serviceSlugs: ["digital-marketing-paid-advertising"],
+    },
+    {
+        slug: "tsc",
+        client: "TSC",
+        kind: "Electronics",
+        industries: ["Electronics & Technology"],
+        focus: "Brand strategy and content planning",
+        summary:
+            "An electronics company. We worked out its brand positioning and planned its content.",
+        services: ["Brand strategy", "Content strategy", "Marketing consultancy"],
+        serviceSlugs: [
+            "brand-strategy-identity",
+            "content-strategy-marketing",
+            "marketing-strategy-consultancy",
+        ],
+    },
+    {
+        slug: "cholo-academy",
+        client: "Cholo Academy",
+        kind: "EdTech",
+        industries: ["Education & EdTech"],
+        focus: "Learning that starts with “let’s go”",
+        summary:
+            "Cholo means “let’s go” in Bangla, and it is a fitting name for an EdTech company. Learning starts the day someone says it, and Cholo Academy puts that invitation right in its name.",
+        // The work we did for them is not written down yet
+        services: [],
+        serviceSlugs: [],
+        featured: true,
+    },
+];
+
+export const dawat = projects[0];
+
+/** Clients whose work used a service, for showing proof beside it. */
+export const clientsFor = (service: string) =>
+    projects.filter((p) => p.serviceSlugs.includes(service)).map((p) => p.client);
+
 export const stats: { value: string; label: string }[] = [
-    { value: "$5M", label: "Revenue moved for clients" },
+    { value: "$23K", label: "Revenue moved for clients" },
     { value: "4.6×", label: "Average return on ad spend" },
     { value: "98%", label: "Clients who stay with us" },
-    { value: "30+", label: "Brands launched" },
+    { value: "38+", label: "Businesses launched" },
 ];
 
-export const clientsSummary =
-    "12 brands in 4 categories are growing with us right now, and we work with businesses in 14 countries.";
-
-export const clients = [
-    "TSC",
-    "The Ultimate Tooth Station",
-    "Cut Out Pixel",
-    "Family Rialto",
-    "An Nisa's World",
-    "Cholo Academy",
-    "Bindu IT",
-    "Bindu Mart",
-    "Fuyad Hasan Fahim",
-];
+export const clients = projects.map((p) => p.client);
+export const clientsSummary = `${projects.length} businesses in ${industries.length} industries so far, and we work with businesses globally.`;
 
 export const promises: {
     title: string;
@@ -420,7 +627,7 @@ export const faqs: { q: string; a: string }[] = [
     },
     {
         q: "Can we engage you for a single project?",
-        a: "We take on a limited number of project engagements per quarter, usually rebrands, launches or website builds. Reach out and we'll tell you honestly if there's a fit.",
+        a: "We take on a limited number of project engagements per quarter, usually rebrands or launches. Reach out and we'll tell you honestly if there's a fit.",
     },
     {
         q: "Which industries do you specialize in?",
@@ -451,21 +658,49 @@ export const processSteps: {
     },
     {
         number: "03",
-        title: "Design & Build",
+        title: "Create",
         description:
-            "We make what the plan calls for: the brand, the pages, the posts and the ads.",
+            "We make what the plan calls for: the brand, the content, the posts and the ads.",
     },
     {
         number: "04",
         title: "Launch",
         description:
-            "Your page, your site and your ads go live together, all saying the same thing.",
+            "Your page, your posts and your ads go live together, all saying the same thing.",
     },
     {
         number: "05",
         title: "Compound",
         description:
             "We test something new every week and reset the plan every quarter, with the same team.",
+    },
+];
+
+export type TeamMember = {
+    role: string;
+    /** Printed above the role once we have it. */
+    name?: string;
+    photo: { src: string; width: number; height: number };
+    text: string;
+};
+
+export const ceo: TeamMember = {
+    role: "CEO & Founder",
+    photo: { src: "/team/ceo-founder.webp", width: 1100, height: 1788 },
+    text: "Started the studio in Gaibandha in 2024 with one laptop, and leads it today.",
+};
+
+export const team: TeamMember[] = [
+    ceo,
+    {
+        role: "Content Strategist",
+        photo: { src: "/team/content-strategist.webp", width: 925, height: 1051 },
+        text: "Decides what you post, who it is for and when it goes out.",
+    },
+    {
+        role: "Tracking & Analytics Specialist",
+        photo: { src: "/team/tracking-analytics-specialist.webp", width: 1346, height: 1300 },
+        text: "Sets up the tracking, so every result we report can be traced to its source.",
     },
 ];
 
@@ -485,9 +720,9 @@ export const timeline: { year: string; title: string; description: string }[] =
         },
         {
             year: "2026",
-            title: "A growing studio",
+            title: "Going international",
             description:
-                "We run live accounts for dental, IT and e-commerce clients, with strategy, content and paid media handled by one team.",
+                "At the start of 2026 we began serving international clients, and good reviews from abroad started coming in. One team still handles strategy, content and paid media.",
         },
     ];
 

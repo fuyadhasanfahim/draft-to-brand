@@ -23,7 +23,8 @@ export function FillText({
     offset: ["start 0.95", "end 0.5"],
   });
   const hidden = useTransform(scrollYProgress, [0, 1], [100, -5]);
-  const clipPath = useMotionTemplate`inset(-10% ${hidden}% -10% -5%)`;
+  // Generous top and bottom, or a tight line height cuts the tail off a "y"
+  const clipPath = useMotionTemplate`inset(-40% ${hidden}% -40% -5%)`;
 
   return (
     <span ref={ref} className={cn("relative inline-block", className)}>

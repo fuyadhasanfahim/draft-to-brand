@@ -2,15 +2,21 @@ import type { CaseStudyDTO } from "@/lib/case-study-schema";
 import { listPublishedCaseStudies } from "@/lib/case-study-service";
 import {
   caseStudies,
+  ceo,
   clients,
   clientsSummary,
   compareRows,
+  coreService,
   faqs,
   pricing,
   processSteps,
+  projects,
   promises,
   services,
+  servicesHeading,
+  servicesIntro,
   stats,
+  team,
   testimonials,
   timeline,
   values,
@@ -61,7 +67,7 @@ const pages: Record<string, Page> = {
   "": {
     title: "Draft To Brand",
     summary:
-      "A digital marketing and brand management agency in Bangladesh. One team for strategy, Meta ads, content and websites.",
+      "A digital marketing and brand management agency in Bangladesh. One team for social media management, paid advertising, branding, content, marketing strategy, lead generation and SaaS consultancy.",
     body: (studies) => `## At a glance
 
 ${list([
@@ -106,13 +112,12 @@ ${testimonials.map((t) => `> ${t.quote}\n>\n> ${t.name}`).join("\n\n")}`,
   },
   services: {
     title: "Services",
-    summary:
-      "Brand strategy, Meta Ads, social media, content, SEO, websites and follow-up systems from one team in Bangladesh.",
+    summary: `${servicesHeading} ${servicesIntro}`,
     body: () =>
       sections(
         services.map((s) => ({
-          title: s.title,
-          text: `${s.summary}\n\n${list(s.capabilities)}`,
+          title: s === coreService ? `${s.title} (our core service)` : s.title,
+          text: `${s.summary}\n\n${list(s.includes)}`,
         })),
         "##",
       ),
@@ -143,24 +148,23 @@ ${questions}`,
   },
   work: {
     title: "Client work",
-    summary: "Where our clients started, what we did and the numbers that changed.",
+    summary:
+      "Marketing, branding and business growth work across six industries. Every plan starts from the business.",
     body: () =>
-      caseStudies
-        .map(
-          (c) => `## ${c.client} (${c.industry}, ${c.year})
-
-${c.title}
-
-${list(c.metrics.map((m) => `${m.label}: ${m.value}`))}
-
-**Where they started:** ${c.challenge}
-
-**What we did:** ${c.strategy}
-
-**Where they are now:** ${c.result}
-
-Full story: ${url(`case-studies/${c.slug}`)}`,
-        )
+      projects
+        .map((p) => {
+          const study = caseStudies.find((c) => c.slug === p.study);
+          return [
+            `## ${p.client} (${p.kind})`,
+            p.focus && `Focus: ${p.focus}.`,
+            p.summary,
+            p.services.length > 0 && list(p.services),
+            study &&
+              `Results: ${metrics(study)}. Full story: ${url(`case-studies/${study.slug}`)}`,
+          ]
+            .filter(Boolean)
+            .join("\n\n");
+        })
         .join("\n\n"),
   },
   "case-studies": {
@@ -179,6 +183,10 @@ Full story: ${url(`case-studies/${c.slug}`)}`,
 
 ${list(timeline.map((t) => `**${t.year}, ${t.title}**: ${t.description}`))}
 
+## CEO and founder
+
+${ceo.text}
+
 ## How we make decisions
 
 ${list(values.map((v) => `**${v.title}**: ${v.description}`))}
@@ -186,6 +194,14 @@ ${list(values.map((v) => `**${v.title}**: ${v.description}`))}
 ## How we work
 
 ${process}`,
+  },
+  team: {
+    title: "Team",
+    summary: "The people who plan, write and measure the work at Draft To Brand.",
+    body: () =>
+      list(
+        team.map((m) => `**${[m.name, m.role].filter(Boolean).join(", ")}**: ${m.text}`),
+      ),
   },
   tools: {
     title: "Free tools",

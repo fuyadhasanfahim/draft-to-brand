@@ -15,7 +15,7 @@ export function Hero() {
 
       <Container className="pt-32 md:pt-36">
         <Headline
-          lines={["We turn good businesses", "into brands people trust"]}
+          lines={["Turn your draft", "into brand"]}
           className="text-[clamp(2.75rem,7.3vw,6.75rem)]"
         />
 
@@ -24,7 +24,7 @@ export function Hero() {
           style={{ animationDelay: "350ms" }}
         >
           <p className="text-lg leading-7 text-white/75 md:text-xl md:leading-[30px]">
-            Strategy, Meta ads, content and websites from one team in
+            Social media management, strategy and campaigns from one team in
             Bangladesh. You always know what we did, what it earned and what
             happens next.
           </p>

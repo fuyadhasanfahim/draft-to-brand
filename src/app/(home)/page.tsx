@@ -1,6 +1,6 @@
 import { Hero } from "@/components/home/hero";
 import { Clients } from "@/components/home/clients";
-import { DraftSlider } from "@/components/home/draft-slider";
+import { DawatSlider } from "@/components/home/dawat-slider";
 import { WorkPreview } from "@/components/home/work-preview";
 import { ServicesPreview } from "@/components/home/services-preview";
 import { Process } from "@/components/home/process";
@@ -13,7 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Clients />
-      <DraftSlider />
+      <DawatSlider />
       <WorkPreview />
       <ServicesPreview />
       <Process />

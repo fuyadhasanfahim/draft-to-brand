@@ -6,6 +6,7 @@ import { listPublishedCaseStudies } from "@/lib/case-study-service";
 const staticRoutes = [
   "",
   "/about",
+  "/team",
   "/services",
   "/work",
   "/pricing",

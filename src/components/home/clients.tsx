@@ -27,19 +27,10 @@ function ClientNames({ copy }: { copy?: boolean }) {
       {clients.map((name) => (
         <li key={name} className="flex items-center">
           {name}
-          {/* The logo's loop and arrow, as the divider */}
-          <svg
+          <span
             aria-hidden
-            viewBox="0 0 560 420"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={52}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="mx-6 w-9 overflow-visible text-primary md:mx-10 md:w-14"
-          >
-            <path d="M20 330 C 90 210 200 150 270 200 C 335 250 290 380 210 372 C 130 362 150 240 240 185 C 330 130 430 120 530 40 M400 34 L530 40 L488 160" />
-          </svg>
+            className="mx-6 size-2.5 shrink-0 rounded-full bg-primary md:mx-10 md:size-3.5"
+          />
         </li>
       ))}
     </ul>
